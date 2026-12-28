@@ -219,7 +219,10 @@ select{-webkit-appearance:none;appearance:none;background-image:url("data:image/
 </style>
 <section class="band paper"><div class="in">
 <h2 id="jt"></h2>
-<p id="jp" style="margin:10px 0 20px"></p><div id="jb"></div><div class="g"><label><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#cofre"/></svg>Guardar por mês</span><input id="guarda" inputmode="decimal" placeholder="igual à parcela" autocomplete="off"></label>
+<p id="jp" style="margin:10px 0 20px"></p><div class="hist" id="jb" hidden><p class="mes"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#calend"/></svg><span id="jm"></span></p><p id="jf"></p>
+<div class="palco duo"><div id="ja"><h3>Quem guarda</h3><div class="cx"><i id="j0" class="ok"></i><b id="jl"></b><span class="ganha" id="jg"></span></div><span id="j2"></span><em id="j3"></em><small id="j4"></small></div>
+<div id="jc"><h3>Quem deve</h3><div class="cx"><i id="j1"></i><span class="ganha tem" id="jh"></span></div><span id="j5"></span><em id="j6"></em><small id="j7"></small></div></div>
+<div class="pts"><span id="jt2" style="display:flex"></span><button type="button" id="jp2">Pausar</button></div></div><div class="g"><label><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#cofre"/></svg>Guardar por mês</span><input id="guarda" inputmode="decimal" placeholder="igual à parcela" autocomplete="off"></label>
 <label><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#porcento"/></svg>CDI ao ano (%)</span><input id="cdi" inputmode="decimal" autocomplete="off"></label></div>
 <p class="small">Quer simular outro valor? Digite em "Guardar por mês". Se deixar em branco, uso o valor da sua parcela.</p><p class="fonte"><strong>Fonte:</strong> CDI de 13,65% ao ano em dezembro de 2026, o mesmo que a caixinha comum do Nubank paga (<a href="https://www.boaconta.com.br/rendimento/nubank/caixinha/">Boa Conta</a>). O imposto de renda já está descontado. O CDI muda, então é estimativa, não promessa.</p>
 </div></section>
@@ -342,8 +345,13 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .tubo{height:190px;width:min(76px,70%);margin:0 auto 12px;border-radius:12px;background:#ffffff14;display:flex;align-items:flex-end;overflow:hidden}
 .tubo i{display:block;width:100%;height:30%;background:var(--ink);transition:height 1.2s ease}.tubo.s i{background:var(--red)}
 #hg{height:190px;margin-bottom:12px;display:grid;grid-template-columns:repeat(4,auto);justify-content:center;align-content:center;gap:12px clamp(4px,1vw,14px)}#hg svg{height:80px;width:36px;transition:opacity .8s,transform .8s}#hg .foi{opacity:.18;transform:translateY(8px)}
+.palco.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.duo h3{margin:0 0 14px;font-size:clamp(16px,2.2vw,21px)}.duo small{display:block;min-height:2.6em;line-height:1.3;margin-top:8px;font-size:15px;font-weight:500;color:var(--soft)}
+.cx{position:relative;height:230px;width:min(150px,80%);margin:0 auto 14px;border-radius:14px;background:var(--campo);overflow:hidden}.cx i{position:absolute;left:0;right:0;bottom:0;background:var(--red);transition:height 1.2s ease}.cx i.ok{background:var(--azul)}
+.cx b{position:absolute;left:0;right:0;border-top:2px dashed var(--ink)}.cx .ganha{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .5s .6s,transform .5s .6s}.cx .tem{opacity:1;transform:none}.cx .ganha svg{width:84px;height:84px}.cx #jg{color:#081124}
+.mes svg{width:24px;height:24px;flex:none}.mes{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-weight:600;color:var(--azul)}#jf{font-family:Montserrat,"Century Gothic",sans-serif;font-size:clamp(20px,2.7vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.25;min-height:2.5em;max-width:none;margin:0 0 18px;color:var(--ink)}
+#jb{margin-bottom:26px}@media(max-width:600px){#jf{min-height:5em}.cx{height:180px}.cx .ganha svg{width:64px;height:64px}}@media(prefers-reduced-motion:reduce){.cx i,.cx .ganha{transition:none}}
 .palco em{display:block;font-style:normal;font-size:clamp(20px,2.8vw,28px);font-weight:500;line-height:1.2}
-.pts{display:flex;align-items:center;gap:4px;margin-top:18px;flex-wrap:wrap}.pts button{background:transparent;color:var(--ink);min-width:44px;padding:0 10px}.pts .b{padding:0;width:44px}.pts .b::before{content:"";display:block;width:14px;height:14px;border-radius:50%;margin:auto;background:var(--neutro)}.pts .b[aria-current]::before{background:var(--red)}.pts #hp{margin-left:auto;box-shadow:inset 0 0 0 1px var(--ink)}
+.pts{display:flex;align-items:center;gap:4px;margin-top:18px;flex-wrap:wrap}.pts button{background:transparent;color:var(--ink);min-width:44px;padding:0 10px}.pts .b{padding:0;width:44px}.pts .b::before{content:"";display:block;width:14px;height:14px;border-radius:50%;margin:auto;background:var(--neutro)}.pts .b[aria-current]::before{background:var(--red)}.pts #hp,.pts #jp2{margin-left:auto;box-shadow:inset 0 0 0 1px var(--ink)}
 @media(max-width:520px){.tubo,#hg{height:140px}#hg svg{height:58px;width:17px}.palco{font-size:14px}}
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}.dupla>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}.dupla p{max-width:none}
 .troca{position:relative;overflow:hidden;height:128px;display:flex;justify-content:space-between;align-items:center;margin:8px 0 16px}.troca .ic{width:72px;height:72px}
@@ -477,18 +485,17 @@ function calcula(){
  const mm=m?tempo(m):'',eh=['casa','carro','moto'].includes(u);
  $('jt').textContent=!m?'Guardando esse valor, demoraria demais para juntar':pode?`Guardando ${R(g)} por mês, você juntava tudo em ${mm}`:'Não dava para esperar? Então olhe para a próxima vez';
  $('jp').textContent=!m?'Tente aumentar o valor guardado por mês.':pode?u==='casa'?`Mas casa é diferente: enquanto junta, você paga aluguel, e o imóvel pode subir de preço. Use só como referência. O que costuma ajudar é dar uma entrada maior e amortizar quando sobrar dinheiro.`:eh?`Seria o valor financiado, sem dever nada a ninguém. Se você precisava do veículo para trabalhar, a conta muda: a renda que ele traz também entra.`:`Era o preço à vista, sem dever nada a ninguém. E se continuasse guardando por ${tempo(dur)}, o prazo do empréstimo, teria cerca de ${R(acum)} na caixinha.`:`Em emergência, comparar com investimento não é justo: você precisava do dinheiro na hora. O que ajuda é ter reserva. Guardando ${R(g)} por mês depois de quitar, em ${mm} você teria ${R(x.pv)} para o próximo aperto.`;
- const mx=Math.max(m||0,dur);
  const c1=Math.pow(1+cdi,1/12)-1,G=[0,3,6,9,12].map(k=>[k?k+' meses':'Hoje',100*(1+z.r)**k,100*(1+c1)**k]),GM=Math.max(G[4][1],G[4][2]);
  $('gt').textContent=`O que quer dizer ${P(z.r)} ao mês?`;
  $('gp').textContent=`Cada R$ 100 que você deve cresce ${R(100*z.r,2)} no primeiro mês. No outro mês, o juro é cobrado sobre o valor já aumentado. Em um ano, dá ${P0(z.ano)}.`;
  $('gc').innerHTML=G.map(g=>`<div class="col">${[g[1],g[2]].map(v=>`<span>${R(v)}<i style="height:${v/GM*262}px"></i></span>`).join('')}</div>`).join('');$('gx').innerHTML=G.map(g=>`<div>${g[0]}</div>`).join('');
  $('guarda').placeholder=`${R(media)} (${st.modo==='igual'?'sua parcela':'média das parcelas'})`;
- $('jb').innerHTML=m?`<div class="bar"><b><i style="font-style:normal">Pagando o empréstimo</i><i style="font-style:normal">${tempo(dur)}</i></b><span style="width:${dur/mx*100}%"></span></div><div class="bar ok"><b><i style="font-style:normal">Juntando na caixinha</i><i style="font-style:normal">${mm}</i></b><span style="width:${m/mx*100}%"></span></div>`:'';
+ quadros(m&&pode?{pv:x.pv,g,m,dur,cdi,r:z.r,fl:x.pagos.concat(x.fut),total:z.total,ic:{carro:'carro',moto:'moto',tv:'tv',casa:'chave'}[u]||'sacola',cel:u==='celular',casa:u==='casa'}:null);
  const cm=Math.pow(1+cdi,1/12)-1;
  $('d1').textContent=z.falta<=0.005?`Essa dívida acabou. Agora a parcela pode virar reserva: a caixinha rende cerca de ${P(cm)} ao mês antes do imposto.`:z.r>cm?`Sua dívida cresce ${P(z.r)} ao mês. A caixinha rende ${P(cm)}, antes do imposto. Antecipar parcela costuma valer mais do que investir, desde que você mantenha um dinheiro para emergência.`:`Sua dívida custa ${P(z.r)} ao mês e a caixinha rende ${P(cm)}, antes do imposto. A diferença é pequena ou a favor de guardar. Não há pressa para antecipar.`;
  if(st.f.tipo==='casa'&&z.falta>.005)$('d1').textContent=`Sua dívida custa ${P(z.r)} ao mês, mais a TR. A caixinha rende ${P(cm)}, antes do imposto. As duas ficam perto. Tenha primeiro um dinheiro para emergência. Se for amortizar, reduzir o prazo costuma cortar mais juros do que reduzir a parcela.`;
  const t=T[st.f.tipo];$('cmp').hidden=!t;
- if(t){const eu=z.r*100,d=eu-t.m,li=Object.entries(t.b).map(([n,v])=>({n,v}));li.push({n:'Sua taxa',v:eu,c:'eu'},{n:'Taxa do meio',v:t.m,c:'md'});li.sort((a,b)=>a.v-b.v);const M=Math.max(...li.map(a=>a.v));
+ if(t){const eu=z.r*100,d=eu-t.m,li=Object.entries(t.b).map(([n,v])=>({n,v}));li.push({n:'Sua taxa',v:eu,c:'eu'},{n:'Taxa do meio',v:t.m,c:'md'});li.sort((a,b)=>b.v-a.v);const M=Math.max(...li.map(a=>a.v));
   $('ct').textContent=Math.abs(d)<=(st.f.tipo==='casa'?.2:t.m*.05)?`Sua taxa está perto do meio do mercado`:d>0?`Sua taxa está acima do meio do mercado`:`Sua taxa está abaixo do meio do mercado`;
   const meu=t.b[st.f.banco];$('cf').innerHTML='<strong>Fonte:</strong> Banco Central, '+(st.f.tipo==='casa'?'novembro de 2026, linhas com regras do SFH e correção pela TR, consultada em <a href="https://simuladoresfinanceiros.com.br/credito/taxas-de-juros/financiamento-imobiliario">Simuladores Financeiros</a>.':'média de 7 a 11/12/2026, consultada em <a href="https://simuladoresfinanceiros.com.br/credito/taxas-de-juros/emprestimo-pessoal">Simuladores Financeiros</a>.');
   $('cb').innerHTML=`<p>Média ao mês em ${t.n}. ${meu?`No seu banco (${st.f.banco}), a média é ${P(meu/100)}.`:'Seu banco não está nesta lista.'}${st.f.tipo==='casa'?' Essas médias não incluem a TR nem os seguros obrigatórios. A sua inclui os seguros, porque eles vêm na parcela.':''}</p>`+li.map(a=>`<div class="bk ${a.c||''}"><div>${a.n}</div><span style="width:${Math.max(1,a.v/M*100)}%"></span><b>${P(a.v/100)}</b></div>`).join('')}
@@ -537,6 +544,26 @@ $('k').oninput=$('s').oninput=jogo;jogo();
 const HI=[['Muita gente comprando. As lojas vendem bem.',35,25,8,2],['Os preços começam a subir rápido.',90,25,8,0],['O Banco Central sobe a Selic para frear.',90,88,8,1],['Comprar parcelado fica caro. Muita gente desiste.',90,88,3,2],['Com menos gente comprando, os preços sobem mais devagar.',35,88,3,0]];
 let hi=0,toca=!matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('pt').innerHTML=HI.map((_,i)=>`<button type="button" class="b" data-i="${i}" aria-label="Passo ${i+1} de 5"></button>`).join('');
+// Duas pessoas, o mesmo tempo: uma guarda, a outra paga o emprestimo
+let QD=null,qi=0,qtoca=!matchMedia('(prefers-reduced-motion:reduce)').matches,qve=false,qk='';
+function quadros(o){$('jb').hidden=!o;if(!o){QD=null;qk='';return}
+ const k=JSON.stringify([o.pv,o.g,o.m,o.dur,o.cdi,o.total,o.ic,o.cel]);if(k===qk)return;qk=k;
+ const deve=t=>o.fl.reduce((s,c)=>s+(c.t>t+.01?c.v/Math.pow(1+o.r,c.t-t):0),0),pagou=t=>o.fl.reduce((s,c)=>s+(c.t<=t+.01?c.v:0),0);
+ const a=Math.min(o.m,o.dur),ts=[...new Set([0,Math.round(a/2),o.m,o.dur])].sort((p,q)=>p-q);
+ const q=ts.map(t=>({t,d:t>=o.dur?0:deve(t),s:t>=o.m?o.pv:Math.min(o.pv,junta(o.g,t,o.cdi)),be:t>=o.dur?o.total:pagou(t),tem:t>=o.m}));
+ q.forEach(c=>{const fim=c.t>=o.dur;c.f=c.t===0?`Um pega ${R(o.pv)} emprestado e já ${o.ic==='sacola'&&!o.cel?'usa o dinheiro':'compra'}. O outro começa a guardar ${R(o.g)} por mês.`:c.tem&&fim&&o.m===o.dur?`Os dois terminam juntos. O empréstimo custou ${R(o.total)}.`:c.t===o.m?`Quem guardou juntou tudo e paga à vista. ${fim?'O empréstimo já tinha acabado.':`O outro ainda deve ${R(c.d)}.`}`:fim?`Só agora o empréstimo acaba. Custou ${R(o.total)}.${c.tem?'':` Quem guarda já tem ${R(c.s)}.`}`:`Quem guarda já tem ${R(c.s)}. O outro ainda deve ${R(c.d)}.`});
+ QD={q,o,M:Math.max(o.pv,...q.map(c=>c.d))*1.08};
+ $('jg').innerHTML=$('jh').innerHTML=svg(o.ic);$('jl').style.bottom=o.pv/QD.M*100-.8+'%';
+ $('jt2').innerHTML=q.map((_,i)=>`<button type="button" class="b" data-i="${i}" aria-label="Momento ${i+1} de ${q.length}"></button>`).join('');quadro(0)}
+function quadro(i){if(!QD)return;const{q,o,M}=QD;qi=(i+q.length)%q.length;const c=q[qi];
+ $('jm').textContent=c.t?`Depois de ${tempo(c.t)}`:'Hoje';$('jf').textContent=c.f;$('j0').style.height=c.s/M*100+'%';$('j1').style.height=c.d/M*100+'%';
+ $('jg').classList.toggle('tem',c.tem);$('j2').textContent=c.tem?'Pagou à vista':'Já juntou';$('j3').textContent=R(c.s);$('j4').textContent=c.tem?`Levou ${tempo(o.m)}`:`Guarda ${R(o.g)} por mês${o.casa?', fora o aluguel':''}`;
+ const fim=c.t>=o.dur;$('j5').textContent=fim?'Pagou no total':'Ainda deve';$('j6').textContent=R(fim?o.total:c.d);$('j7').textContent=fim?`Levou ${tempo(o.dur)}`:`Já pagou ${R(c.be)}`;
+ [...$('jt2').children].forEach((e,k)=>k===qi?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current'))}
+const qtocar=x=>{qtoca=x;$('jp2').textContent=x?'Pausar':'Tocar'};
+$('jp2').onclick=()=>qtocar(!qtoca);$('jt2').onclick=e=>{const b=e.target.closest('button');if(b){qtocar(false);quadro(+b.dataset.i)}};
+new IntersectionObserver(l=>{const v=l[0].isIntersecting;if(v&&!qve&&qtoca)quadro(0);qve=v},{threshold:.35}).observe($('jb'));
+setInterval(()=>{if(qtoca&&qve&&!document.hidden)quadro(qi+1)},4200);qtocar(qtoca);
 function passo(i){hi=(i+HI.length)%HI.length;const[f,p,s,g,v]=HI[hi];$('hf').textContent=f;$('h0').style.height=p+'%';$('h1').style.height=s+'%';$('t0').textContent=p>50?'rápido':'devagar';$('t1').textContent=s>50?'alta':'baixa';$('t2').textContent=g>4?'muita':'pouca';
  [...$('hg').children].forEach((e,k)=>e.classList.toggle('foi',[1,4,6,3,7,0,2,5].indexOf(k)>=g));[...$('palco').children].forEach((e,k)=>e.classList.toggle('vez',k===v));[...$('pt').children].forEach((e,k)=>k===hi?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current'))}
 const tocar=x=>{toca=x;$('hp').textContent=x?'Pausar':'Tocar';$('sel').classList.toggle('para',!x)};
