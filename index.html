@@ -110,6 +110,7 @@ select{-webkit-appearance:none;appearance:none;background-image:url("data:image/
 @media(max-width:900px){.g8{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.g8{grid-template-columns:minmax(0,1fr)}}
 .g8.dois{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}.g8.tres{margin:10px 0;align-items:end}.g8.tres button{height:56px}@media(max-width:600px){.g8.dois{grid-template-columns:minmax(0,1fr)}}.ps{margin:26px 0 4px}@media(max-width:600px){#rows input{font-size:16px;padding-left:5px;padding-right:3px}#rows input[type=date]{font-size:14px;letter-spacing:-.03em}#rows input::-webkit-calendar-picker-indicator{margin:0;padding:0;width:14px}}
+.larga{grid-column:1/-1}
 .opt{display:flex;flex-wrap:wrap;gap:8px}
 .opt label{flex:1 1 150px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;background:var(--campo);padding:10px 14px;min-height:50px;cursor:pointer}
 .opt label:has(:checked){border-color:var(--redtxt);background:var(--painel)}
@@ -159,6 +160,7 @@ select{-webkit-appearance:none;appearance:none;background-image:url("data:image/
 <label><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#iguais"/></svg>Como são as parcelas?</span><select id="modo"><option value="igual">Sempre iguais</option><option value="sac">Diminuem todo mês</option><option value="lista">Mudaram ou antecipei</option></select></label>
 <label class="soigual"><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#recibo"/></svg><span id="lp">Valor da parcela</span></span><input id="parcela" inputmode="decimal" autocomplete="off"></label>
 <label class="soigual"><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#certo"/></svg>Quantas já pagou</span><input id="pagas" inputmode="numeric" autocomplete="off"></label>
+<label id="jucl" class="larga" hidden><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#porcento"/></svg>O que você paga antes da 1ª parcela?</span><select id="juc"><option value="soma">Nada, os juros entram na dívida</option><option value="so">Só os juros, todo mês</option></select></label>
 </div>
 <p class="small" id="dica"></p>
 
@@ -255,7 +257,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 <details style="margin-top:26px"><summary>Como a conta é feita e de onde vêm os dados</summary>
 <p>A taxa é a que faz todas as parcelas, trazidas ao dia do empréstimo, darem exatamente o valor que você recebeu. Ela inclui imposto, tarifa e seguro que estejam na parcela.</p>
 <p>Com a data do empréstimo e de todos os pagamentos, a conta usa os dias reais. Sem elas, supõe uma parcela por mês. O que falta é contado mês a mês depois do último pagamento da lista.</p>
-<p>Em parcelas que diminuem (SAC), cada uma tem uma parte fixa da dívida mais os juros sobre o que falta. Com a última parcela paga, o site calcula as outras. A TR e o aumento do seguro com a idade não entram, então o total real costuma ser maior.</p>
+<p>Em parcelas que diminuem (SAC), cada uma tem uma parte fixa da dívida mais os juros sobre o que falta. Com a última parcela paga, o site calcula as outras. Na carência, a pessoa informa se pagou só os juros ou se eles entraram na dívida. A TR e o aumento do seguro com a idade não entram, então o total real costuma ser maior.</p>
 <p>O valor para quitar é uma estimativa na data do último pagamento. O número oficial é o do banco.</p>
 <p>Médias por banco: Banco Central, semana de 7 a 11/12/2026, consultadas em <a href="https://simuladoresfinanceiros.com.br/credito/taxas-de-juros/emprestimo-pessoal" style="color:inherit">Simuladores Financeiros</a>. Não são atualizadas sozinhas. Um contrato antigo pode ter sido feito com juros de mercado diferentes. CDI de 13,65% ao ano, dezembro de 2026.</p>
 <p>Na simulação de juntar, os depósitos são no fim de cada mês, com imposto de 22,5% a 15% sobre o rendimento, conforme o tempo. O preço do que você queria comprar pode subir nesse período, e isso não entra na conta.</p>
@@ -392,6 +394,11 @@ function raiox(pv,pagos,futuros){const r=taxa(pv,[...pagos,...futuros]);if(r===n
  const S=x=>x.reduce((s,c)=>s+c.v,0),t0=pagos.reduce((m,c)=>Math.max(m,c.t),0);
  const saldo=futuros.reduce((s,c)=>s+c.v/Math.pow(1+r,c.t-t0),0),pago=S(pagos),total=pago+S(futuros);
  return{r,ano:Math.pow(1+r,12)-1,pago,total,juros:total-pv,falta:total-pago,saldo,jurosPagos:Math.min(pago,Math.max(0,pago-(pv-saldo)))}}
+// Monta as parcelas. c = meses de carencia; so = pagou so os juros na carencia (senao, eles entram na divida)
+function plano(tipo,pv,n,p,k,c,so){const j=Math.max(1,k),div=i=>so?pv:pv*Math.pow(1+i,c),cheia=i=>{const b=div(i);return tipo==='sac'?b/n+i*b*(n-j+1)/n:i<1e-12?b/n:b*i/(1-Math.pow(1+i,-n))};
+ if(!(pv>0&&n>0)||p<pv/n-.005)return null;let a=0,b=1;while(cheia(b)<p&&b<1e4)b*=2;for(let q=0;q<200;q++){const m=(a+b)/2;cheia(m)<p?a=m:b=m}
+ const i=(a+b)/2,d=div(i),v=x=>tipo==='sac'?d/n+i*d*(n-x+1)/n:p;
+ return{i,car:so?Array.from({length:c},(_,x)=>({t:x+1,v:i*pv})):[],par:Array.from({length:n},(_,x)=>({t:x+1+c,v:v(x+1)}))}}
 function junta(dep,n,cdi){const i=Math.pow(1+cdi,1/12)-1;let s=0;
  for(let k=0;k<n;k++){const d=k*30.4375,ir=d<=180?.225:d<=360?.2:d<=720?.175:.15;s+=dep*(1+(Math.pow(1+i,k)-1)*(1-ir))}return s}
 function meses(alvo,dep,cdi){if(!(dep>0))return null;for(let n=1;n<=600;n++)if(junta(dep,n,cdi)>=alvo)return n;return null}
@@ -407,8 +414,8 @@ publico:{n:'consignado de servidor',m:1.84,b:{Caixa:1.77,'Banco do Brasil':1.78,
 privado:{n:'consignado CLT',m:3.50,b:{Caixa:3.13,'Banco do Brasil':2.87,'Itaú':3.56,Bradesco:3.64,Santander:2.65,Nubank:3.78,Inter:3.42,C6:4.19,Pan:4.43,BMG:3.77,Agibank:4.13,PicPay:3.98,'Mercado Pago':3.09,Safra:3.09}},
 casa:{n:'financiamento da casa',m:.84,b:{Caixa:.64,'Banco do Brasil':.86,'Itaú':.94,Bradesco:.93,Santander:.94,Inter:.76,Banrisul:.83,Sicredi:.84}}};
 $('banco').innerHTML=[...B,'Outro banco'].map(b=>`<option>${b}</option>`).join('');
-const ids=['uso','valor','prazo','tipo','banco','parcela','pagas','car','inicio','primeira','resto','guarda','cdi'];
-let st={f:{uso:'celular',valor:'2.000',prazo:'30',tipo:'pessoal',banco:'Nubank',parcela:'155',pagas:'12',car:'1',inicio:'',primeira:'',resto:'',guarda:'',cdi:'13,65'},modo:'igual',rows:[],tocou:false},resumo='';
+const ids=['uso','valor','prazo','tipo','banco','parcela','pagas','car','juc','inicio','primeira','resto','guarda','cdi'];
+let st={f:{uso:'celular',valor:'2.000',prazo:'30',tipo:'pessoal',banco:'Nubank',parcela:'155',pagas:'12',car:'1',juc:'soma',inicio:'',primeira:'',resto:'',guarda:'',cdi:'13,65'},modo:'igual',rows:[],tocou:false},resumo='';
 const svg=(id,c,cl)=>`<svg viewBox="0 0 256 256" class="ic ${cl||''}" ${c?`style="color:${c}"`:''} aria-hidden="true"><use href="#${id}-g"/></svg>`;
 const vazia=()=>({d:'',v:'',q:'1',p:true});
 function desenhaRows(){$('rows').innerHTML=st.rows.map((_,i)=>`<div class="row" data-i="${i}"><input type="date" data-k="d" aria-label="Data, linha ${i+1}"><input data-k="v" inputmode="decimal" aria-label="Valor, linha ${i+1}"><input data-k="q" inputmode="numeric" aria-label="Quitou quantas parcelas, linha ${i+1}"><button type="button" class="lite" aria-label="Remover linha ${i+1}">×</button></div>`).join('');
@@ -423,9 +430,9 @@ function lista(n){const rs=st.rows.filter(r=>num(r.v)>0),dt=!!st.f.inicio&&rs.le
 function fluxo(){const pv=num(st.f.valor),n=Math.round(num(st.f.prazo)),casa=['casa','veiculo'].includes(st.f.tipo);
  if(!(pv>0))return{e:casa?'Informe o valor financiado, sem a entrada.':'Informe quanto você recebeu.'};if(!(n>0&&n<=600))return{e:'Informe o total de parcelas do contrato (até 600).'};
  if(st.modo!=='lista'){const p=num(st.f.parcela),k=Math.round(num(st.f.pagas)||0),c=Number(st.f.car)-1||0;if(!(p>0))return{e:'Informe o valor da parcela.'};if(k>n)return{e:`Você marcou ${k} parcelas pagas, mas o contrato tem ${n}.`};
-  let v=()=>p;
-  if(st.modo==='sac'){const A=pv/n,j=Math.max(1,k),i=(p-A)/(pv-(j-1)*A);if(i<=0)return{e:`Com parcelas que diminuem, cada uma teria que ser maior que ${R(A)}. Confira os números ou escolha "Sempre iguais".`};v=x=>A+i*(pv-(x-1)*A)}
-  const a=Array.from({length:n},(_,i)=>({t:i+1+c,v:v(i+1)}));return{pv,n,k,pagos:a.slice(0,k),fut:a.slice(k)}}
+  const z=plano(st.modo,pv,n,p,k,c,st.f.juc==='so');
+  if(!z||st.modo==='sac'&&z.i<1e-9)return{e:st.modo==='sac'?`Com parcelas que diminuem, cada uma teria que ser maior que ${R(pv/n)}. Confira os números ou escolha "Sempre iguais".`:`Com ${n} parcelas de ${R(p,2)}, você devolveria menos do que pegou. Confira os números.`};
+  const pg=z.par.slice(0,k),ft=z.par.slice(k);return{pv,n,k,jc:z.car.length?z.car[0].v:0,pagos:k?[...z.car,...pg]:[],fut:k?ft:[...z.car,...ft]}}
  const{l,dt,tot,ex,sug}=lista(n);if(!l.length)return{e:'Coloque pelo menos um pagamento no passo 2.'};
  if(l.some(x=>x.t<=0))return{e:'Tem pagamento com data igual ou anterior ao dia em que você pegou o dinheiro.'};
  if(ex<0)return{e:`Os pagamentos somam ${tot} parcelas, mas o contrato tem ${n}. Confira a coluna "Quitou quantas?".`};
@@ -434,7 +441,7 @@ function fluxo(){const pv=num(st.f.valor),n=Math.round(num(st.f.prazo)),casa=['c
  if(dt){prox=st.f.primeira?(dia(st.f.primeira)-dia(st.f.inicio))/30.4375:1;while(prox<=ult+.25)prox++}
  for(let j=0;j<ex;j++)fut.push({t:prox+j,v:rv});
  return{pv,n,k:tot,pagos:l,fut}}
-function rotulos(){const t=st.f.tipo,fin=t==='casa'||t==='veiculo',n=Math.round(num(st.f.prazo))||0,k=num(st.f.pagas)||0;
+function rotulos(){$('jucl').hidden=st.modo==='lista'||!(Number(st.f.car)>1);const t=st.f.tipo,fin=t==='casa'||t==='veiculo',n=Math.round(num(st.f.prazo))||0,k=num(st.f.pagas)||0;
  $('lv').textContent=fin?'Valor financiado':'Quanto você recebeu';$('lp').textContent=st.modo==='sac'?(k>0?'Última parcela que pagou':'Valor da 1ª parcela'):'Valor da parcela';
  $('dica').textContent=(t==='casa'?'Valor financiado é o preço da casa menos a entrada. Se o contrato diz SAC, a parcela diminui todo mês. Se diz Price, escolha "Sempre iguais". ':t==='veiculo'?'Valor financiado é o preço do veículo menos a entrada. ':'Use o valor que caiu na sua conta, não o valor do contrato. ')+(st.modo==='lista'?'':'Teve carência? Em "Quando vence a 1ª?", escolha quantos meses até a primeira parcela. Se foram 45 ou 60 dias, escolha 2 meses.');
  if(st.modo!=='lista')return;const{l,ex,sug,mist,dt}=lista(n),val=num(st.f.resto)>0?num(st.f.resto):sug;
@@ -461,12 +468,12 @@ function calcula(){
  dados={pv:x.pv,total:z.total,juros:z.juros,cap:['celular','tv','mala'].includes(u)?'Se pagasse à vista':['casa','carro','moto'].includes(u)?'O que você financiou':'O que você pegou'};
  $('rj').textContent=R(z.juros);
  const ab=Math.max(0,z.pago-z.jurosPagos),W=v=>Math.max(1,v/z.pago*100),quit=z.falta<=0.005;
- const car=!(z.pago>0)&&x.fut.length>0&&x.fut[0].t>1.5;$('pago').innerHTML=(z.pago>0?`<h3>${quit?'Você já pagou tudo':`Você já pagou ${x.k} de ${x.n} parcelas`}. Foram ${R(z.pago)}:</h3><div class="pg j"><b><span>Virou juros e taxas</span><span>${R(z.jurosPagos)}</span></b><i style="width:${W(z.jurosPagos)}%"></i></div><div class="pg"><b><span>Diminuiu sua dívida</span><span>${R(ab)}</span></b><i style="width:${W(ab)}%"></i></div>`:'<h3>Você ainda não pagou nenhuma parcela.</h3>')+(quit?'':`<div class="quita"><span>${car?"Quando a 1ª parcela vencer, você vai dever cerca de":"Para quitar agora, cerca de"}</span><b>${R(car?x.pv*Math.pow(1+z.r,x.fut[0].t):z.saldo)}</b></div>${car?"<p>Na carência você não paga, mas o juro continua correndo.</p>":""}${z.pago>0&&z.saldo>x.pv+1?'<p>Você ainda deve mais do que pegou: o que pagou até agora não cobriu os juros.</p>':''}<p>Se for até o fim, ainda saem ${R(z.falta)} do seu bolso.</p>${st.f.tipo==='casa'?'<p>O total real costuma ser maior: a TR corrige a dívida e o seguro muda com a idade.</p>':''}`);
+ const car=!(z.pago>0)&&x.fut.length>0&&x.fut[0].t>1.5;$('pago').innerHTML=(z.pago>0?`<h3>${quit?'Você já pagou tudo':`Você já pagou ${x.k} de ${x.n} parcelas`}. Foram ${R(z.pago)}:</h3><div class="pg j"><b><span>Virou juros e taxas</span><span>${R(z.jurosPagos)}</span></b><i style="width:${W(z.jurosPagos)}%"></i></div><div class="pg"><b><span>Diminuiu sua dívida</span><span>${R(ab)}</span></b><i style="width:${W(ab)}%"></i></div>`:'<h3>Você ainda não pagou nenhuma parcela.</h3>')+(quit?'':`<div class="quita"><span>${car?"Quando a 1ª parcela vencer, você vai dever cerca de":"Para quitar agora, cerca de"}</span><b>${R(car?x.pv*Math.pow(1+z.r,x.fut[0].t):z.saldo)}</b></div>${car?"<p>Na carência você não paga, mas o juro continua correndo.</p>":""}${z.pago>0&&z.saldo>x.pv+1?'<p>Você ainda deve mais do que pegou: o que pagou até agora não cobriu os juros.</p>':''}<p>Se for até o fim, ainda saem ${R(z.falta)} do seu bolso.</p>${x.jc?`<p>Na carência, só de juros, a conta dá cerca de ${R(x.jc,2)} por mês. Se o seu boleto for bem diferente, confira os números.</p>`:''}${st.f.tipo==='casa'?'<p>O total real costuma ser maior: a TR corrige a dívida e o seguro muda com a idade.</p>':''}`);
  torres();
  const J=z.juros,an=J/849.43>=24,E=[['carro',69990,'carro popular zero km','carros populares zero km'],['moto',22531,'moto CG 160 zero km','motos CG 160 zero km'],['geladeira',2700,'geladeira duplex','geladeiras duplex'],['tv',2100,'TV de 50 polegadas','TVs de 50 polegadas'],['comida',an?849.43*12:849.43,an?'ano de comida para 1 pessoa':'mês de comida para 1 pessoa',an?'anos de comida para 1 pessoa':'meses de comida para 1 pessoa'],['bomba',322.5,'tanque cheio de gasolina','tanques cheios de gasolina'],['botijao',115.62,'botijão de gás','botijões de gás']].map(e=>[...e,Math.floor(J/e[1]+1e-9)]).filter(e=>e[4]>=1&&(e[4]<=60||e[0]==='comida'||e[0]==='carro')).slice(0,4);
  $('et').textContent=`Com os ${R(J)} de juros, dava para comprar ${E.length>1?'uma destas opções':'isto'}:`;
  $('ec').innerHTML=E.map(e=>`<div>${svg(e[0])}<b>${e[4].toLocaleString('pt-BR')}</b><span>${e[4]===1?e[2]:e[3]}</span><small>cerca de ${R(e[1])} ${e[0]==='comida'?(an?'por ano':'por mês'):e[4]>1?'cada':''}</small></div>`).join('');$('ec').closest('section').hidden=!E.length;
- const cdi=Math.min(1,(num(st.f.cdi)||13.65)/100),media=z.total/x.n,g=num(st.f.guarda)>0?num(st.f.guarda):media,m=meses(x.pv,g,cdi),dur=Math.max(x.n,Math.round(Math.max(...x.pagos.concat(x.fut).map(c=>c.t)))),acum=junta(g,dur,cdi),pode=!['saude','conta'].includes(st.f.uso);
+ const cdi=Math.min(1,(num(st.f.cdi)||13.65)/100),media=st.modo==='igual'?num(st.f.parcela):z.total/x.n,g=num(st.f.guarda)>0?num(st.f.guarda):media,m=meses(x.pv,g,cdi),dur=Math.max(x.n,Math.round(Math.max(...x.pagos.concat(x.fut).map(c=>c.t)))),acum=junta(g,dur,cdi),pode=!['saude','conta'].includes(st.f.uso);
  const mm=m?tempo(m):'',eh=['casa','carro','moto'].includes(u);
  $('jt').textContent=!m?'Guardando esse valor, demoraria demais para juntar':pode?`Guardando ${R(g)} por mês, você juntava tudo em ${mm}`:'Não dava para esperar? Então olhe para a próxima vez';
  $('jp').textContent=!m?'Tente aumentar o valor guardado por mês.':pode?u==='casa'?`Mas casa é diferente: enquanto junta, você paga aluguel, e o imóvel pode subir de preço. Use só como referência. O que costuma ajudar é dar uma entrada maior e amortizar quando sobrar dinheiro.`:eh?`Seria o valor financiado, sem dever nada a ninguém. Se você precisava do veículo para trabalhar, a conta muda: a renda que ele traz também entra.`:`Era o preço à vista, sem dever nada a ninguém. E se continuasse guardando por ${tempo(dur)}, o prazo do empréstimo, teria cerca de ${R(acum)} na caixinha.`:`Em emergência, comparar com investimento não é justo: você precisava do dinheiro na hora. O que ajuda é ter reserva. Guardando ${R(g)} por mês depois de quitar, em ${mm} você teria ${R(x.pv)} para o próximo aperto.`;

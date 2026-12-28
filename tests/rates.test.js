@@ -45,3 +45,34 @@ test('Interest paid never exceeds the amount paid', () => {
     assert.ok(r.jurosPagos <= r.pago + 1e-9);
   }
 });
+
+// Grace periods. Each case builds a loan with a known rate, then recovers it from one installment.
+const { plano } = new Function(html.split('/*CALC*/')[1].split('/*FIM*/')[0] + ';return { plano };')();
+
+for (const type of ['sac', 'igual']) for (const interestOnly of [true, false]) for (const grace of [0, 1, 6, 17]) {
+  test(`Grace ${grace}, ${type}, ${interestOnly ? 'interest paid' : 'interest added to the debt'}`, () => {
+    const i = 0.0095, pv = 350000, n = 360;
+    let debt = pv;
+    const flows = [];
+    for (let m = 1; m <= grace; m++) {
+      if (interestOnly) flows.push(debt * i); else { debt *= 1 + i; flows.push(0); }
+    }
+    const start = debt;
+    for (let x = 1; x <= n; x++) {
+      const v = type === 'sac' ? start / n + debt * i : (start * i) / (1 - (1 + i) ** -n);
+      debt = debt * (1 + i) - v;
+      flows.push(v);
+    }
+    assert.ok(Math.abs(debt) < 0.01); // the reference schedule pays the loan off
+
+    for (const paid of [0, 1, 60, 359]) {
+      const seen = flows[grace + Math.max(1, paid) - 1];
+      const p = plano(type, pv, n, seen, paid, grace, interestOnly);
+      const all = [...p.car, ...p.par];
+      assert.ok(Math.abs(p.i - i) < 1e-7);
+      assert.ok(Math.abs(taxa(pv, all) - i) < 1e-7);
+      const total = flows.reduce((a, b) => a + b, 0);
+      assert.ok(Math.abs(all.reduce((a, b) => a + b.v, 0) - total) < 1);
+    }
+  });
+}

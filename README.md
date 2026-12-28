@@ -69,7 +69,7 @@ Open `index.html` in a browser. There is nothing to install or build. With Node.
 node --test
 ```
 
-The tests cover nine of the rates above and check that interest paid never exceeds the total paid. The SAC and prepayment cases were run through the page.
+The tests cover nine of the rates above and check that interest paid never exceeds the total paid. The SAC and prepayment cases were run through the page. Another 16 tests build loans with a known rate and a grace period of up to 17 extra months, with interest either paid monthly or added to the debt, and check that the page recovers the rate.
 
 ## Contribute
 
