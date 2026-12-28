@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raio-x do empréstimo: quanto você paga de juros</title>
+<meta name="description" content="Coloque o valor e as parcelas e veja quanto o seu empréstimo custa em juros, quanto você já pagou e por que o juro é tão alto no Brasil. Grátis e sem cadastro.">
+<link rel="canonical" href="https://jessianedholanda.github.io/raio-x-emprestimo/">
+<meta property="og:title" content="Raio-x do empréstimo">
+<meta property="og:description" content="Quanto esse empréstimo te custou de verdade?">
+<meta property="og:image" content="https://jessianedholanda.github.io/raio-x-emprestimo/docs/desktop.png">
+<meta name="theme-color" content="#081124">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&display=swap">
+<style>
+/* PALETA: troque as cores so aqui.
+ red = juros e divida (barras) | am = juros em texto | azul = dinheiro guardado (menta) | neutro/claro = o que nao e juro | pt = texto sobre menta */
+:root{color-scheme:dark;--red:#d13c58;--am:#ff8295;--azul:#a8e6cf;--neutro:#64779c;--claro:#2b3c5f;--pt:#07101f;--painel:#1b2c4d;--bg:#081124;--ink:#f2f5fb;--soft:#bcc8de;--paper:#1d428a2b;--card:#101b30cc;--campo:#0a1324;--redtxt:#9cc4ff;--line:#a9c4ff29}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 60% at 72% 18%,#1c3b73 0,#0e2044 45%,#081124 100%)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}body{margin:0;color:var(--ink);font:400 17px/1.6 Montserrat,"Century Gothic",sans-serif;overflow-x:clip}
+h1,h2,.big,#hf,.palco em,.bl strong,.solta strong,.torre p strong,.ctl b{font-family:Montserrat,"Century Gothic",sans-serif!important;font-variant-numeric:lining-nums}
+h1,h2,.big{font-weight:700;line-height:1.14;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(31px,5vw,50px)}h2{font-size:clamp(25px,3.6vw,37px)}#hf,.palco em,.bl strong,.solta strong,.torre p strong,.ctl b{font-weight:700!important;letter-spacing:-.02em}b,strong{font-weight:600}h3{margin:0 0 6px;font-size:21px;font-weight:600;line-height:1.25}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.paper{background:var(--paper)}section.band{border-top:1px solid var(--line)}p,.cd small,.eixo,.fonte{color:var(--soft)}p strong,.fonte strong,#r2,.pf,#hf,.placar p,.err{color:var(--ink)}
+header.band{padding-top:clamp(32px,5vw,64px)}
+label{display:block;font-weight:500;font-size:16px}
+input,select,button{font:500 16px Montserrat,"Century Gothic",sans-serif;min-height:52px;border-radius:12px}
+input:not([type=radio],[type=checkbox],[type=file]),select{width:100%;padding:8px 10px;border:1px solid var(--line);background:var(--campo);color:var(--ink);margin-top:6px}
+button,.file{border:0;background:var(--ink);color:#0b1628;font-weight:600;padding:10px 16px;cursor:pointer}
+button.lite{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+::placeholder{color:#a9b6cf;opacity:1}
+:focus-visible{outline:3px solid var(--redtxt);outline-offset:2px}
+.small{font-size:15px;font-weight:500}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.fonte{font-size:15px;max-width:none;margin:22px 0 0;padding-top:12px;border-top:1px solid var(--line)}.fonte a{color:var(--redtxt)}
+.l{display:flex;align-items:center;gap:8px}.l .ic,nav .ic{width:24px;height:24px}.gde{width:48px;height:48px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<!-- Icones: Phosphor Icons, licenca MIT, Copyright (c) 2023 Phosphor Icons. Botijao e geladeira desenhados para este site. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="tv-g" viewBox="0 0 256 256"><path d="M208,42H48A22,22,0,0,0,26,64V176a22,22,0,0,0,22,22H208a22,22,0,0,0,22-22V64A22,22,0,0,0,208,42Zm10,134a10,10,0,0,1-10,10H48a10,10,0,0,1-10-10V64A10,10,0,0,1,48,54H208a10,10,0,0,1,10,10Zm-52,48a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h64A6,6,0,0,1,166,224Z"/></symbol>
+<symbol id="moto-g" viewBox="0 0 256 256"><path d="M216,122a38.48,38.48,0,0,0-7.87.82L200.9,104a57.83,57.83,0,0,1,15.1-2,6,6,0,0,0,0-12H195.51L181.6,53.85A6,6,0,0,0,176,50H144a6,6,0,0,0,0,12h27.88l10.77,28H152c-18,0-32.58,4.15-42.1,12A18.05,18.05,0,0,1,91,104.35C77.9,98.38,30.4,79.19,26,77.46l-5.72-2.24A14.66,14.66,0,0,0,16,74a6,6,0,0,0-2.15,11.6h0c.46.18,47.13,18.26,72.23,29.67a30.12,30.12,0,0,0,31.47-4c7.34-6,19.25-9.25,34.46-9.25h24.89a70,70,0,0,0-28.32,39.13A17.85,17.85,0,0,1,131.32,154H77.52a38,38,0,1,0,0,12h53.8a29.9,29.9,0,0,0,28.81-21.64,58,58,0,0,1,29.58-36l7.23,18.8A38,38,0,1,0,216,122ZM40,166H65.29a26,26,0,1,1,0-12H40a6,6,0,0,0,0,12Zm176,20a26,26,0,0,1-14.68-47.45l9.08,23.6a6,6,0,0,0,11.2-4.3l-9.08-23.61A26.64,26.64,0,0,1,216,134a26,26,0,0,1,0,52Z"/></symbol>
+<symbol id="carro-g" viewBox="0 0 256 256"><path d="M240,114H210.49l-43.9-43.9a13.94,13.94,0,0,0-9.9-4.1H44.28a14,14,0,0,0-11.65,6.23L3,116.67A6,6,0,0,0,2,120v48a14,14,0,0,0,14,14H34.6a30,30,0,0,0,58.8,0h69.2a30,30,0,0,0,58.8,0H240a14,14,0,0,0,14-14V128A14,14,0,0,0,240,114ZM42.62,78.89A2,2,0,0,1,44.28,78H156.69a2,2,0,0,1,1.41.59L193.52,114H19.21ZM64,194a18,18,0,1,1,18-18A18,18,0,0,1,64,194Zm128,0a18,18,0,1,1,18-18A18,18,0,0,1,192,194Zm50-26a2,2,0,0,1-2,2H221.4a30,30,0,0,0-58.8,0H93.4a30,30,0,0,0-58.8,0H16a2,2,0,0,1-2-2V126H240a2,2,0,0,1,2,2Z"/></symbol>
+<symbol id="nota-g" viewBox="0 0 256 256"><path d="M128,166a38,38,0,1,0-38-38A38,38,0,0,0,128,166Zm0-64a26,26,0,1,1-26,26A26,26,0,0,1,128,102ZM240,58H16a6,6,0,0,0-6,6V192a6,6,0,0,0,6,6H240a6,6,0,0,0,6-6V64A6,6,0,0,0,240,58ZM22,108.82A54.73,54.73,0,0,0,60.82,70H195.18A54.73,54.73,0,0,0,234,108.82v38.36A54.73,54.73,0,0,0,195.18,186H60.82A54.73,54.73,0,0,0,22,147.18ZM234,96.29A42.8,42.8,0,0,1,207.71,70H234ZM48.29,70A42.8,42.8,0,0,1,22,96.29V70ZM22,159.71A42.8,42.8,0,0,1,48.29,186H22ZM207.71,186A42.8,42.8,0,0,1,234,159.71V186Z"/></symbol>
+<symbol id="bomba-g" viewBox="0 0 256 256"><path d="M239.56,71.07,220.24,51.76a6,6,0,0,0-8.48,8.48l19.31,19.32A9.93,9.93,0,0,1,234,86.63V168a10,10,0,0,1-20,0V128a22,22,0,0,0-22-22H174V56a22,22,0,0,0-22-22H72A22,22,0,0,0,50,56V210H32a6,6,0,0,0,0,12H192a6,6,0,0,0,0-12H174V118h18a10,10,0,0,1,10,10v40a22,22,0,0,0,44,0V86.63A21.88,21.88,0,0,0,239.56,71.07ZM62,210V56A10,10,0,0,1,72,46h80a10,10,0,0,1,10,10V210Zm80-98a6,6,0,0,1-6,6H88a6,6,0,0,1,0-12h48A6,6,0,0,1,142,112Z"/></symbol>
+<symbol id="comida-g" viewBox="0 0 256 256"><path d="M228.61,60.16A6,6,0,0,0,224,58H61L54.63,22.93A6,6,0,0,0,48.73,18H24a6,6,0,0,0,0,12H43.72L69.53,171.94a21.93,21.93,0,0,0,6.24,11.77A26,26,0,1,0,113.89,190h52.22A26,26,0,1,0,188,178H91.17a10,10,0,0,1-9.84-8.21L77.73,150H196.1a22,22,0,0,0,21.65-18.06L229.9,65.07A6,6,0,0,0,228.61,60.16ZM106,204a14,14,0,1,1-14-14A14,14,0,0,1,106,204Zm96,0a14,14,0,1,1-14-14A14,14,0,0,1,202,204Zm3.94-74.21A10,10,0,0,1,196.1,138H75.55L63.19,70H216.81Z"/></symbol>
+<symbol id="carteira-g" viewBox="0 0 256 256"><path d="M216,66H56a10,10,0,0,1,0-20H192a6,6,0,0,0,0-12H56A22,22,0,0,0,34,56V184a22,22,0,0,0,22,22H216a14,14,0,0,0,14-14V80A14,14,0,0,0,216,66Zm2,126a2,2,0,0,1-2,2H56a10,10,0,0,1-10-10V75.59A21.84,21.84,0,0,0,56,78H216a2,2,0,0,1,2,2Zm-28-60a10,10,0,1,1-10-10A10,10,0,0,1,190,132Z"/></symbol>
+<symbol id="cracha-g" viewBox="0 0 256 256"><path d="M198,112a6,6,0,0,1-6,6H152a6,6,0,0,1,0-12h40A6,6,0,0,1,198,112Zm-6,26H152a6,6,0,0,0,0,12h40a6,6,0,0,0,0-12Zm38-82V200a14,14,0,0,1-14,14H40a14,14,0,0,1-14-14V56A14,14,0,0,1,40,42H216A14,14,0,0,1,230,56Zm-12,0a2,2,0,0,0-2-2H40a2,2,0,0,0-2,2V200a2,2,0,0,0,2,2H216a2,2,0,0,0,2-2ZM133.81,166.51a6,6,0,0,1-11.62,3C119.34,158.38,108.08,150,96,150s-23.33,8.38-26.19,19.5a6,6,0,0,1-11.62-3A38,38,0,0,1,76.78,143a30,30,0,1,1,38.45,0A38,38,0,0,1,133.81,166.51ZM96,138a18,18,0,1,0-18-18A18,18,0,0,0,96,138Z"/></symbol>
+<symbol id="maleta-g" viewBox="0 0 256 256"><path d="M106,112a6,6,0,0,1,6-6h32a6,6,0,0,1,0,12H112A6,6,0,0,1,106,112ZM230,72V200a14,14,0,0,1-14,14H40a14,14,0,0,1-14-14V72A14,14,0,0,1,40,58H82V48a22,22,0,0,1,22-22h48a22,22,0,0,1,22,22V58h42A14,14,0,0,1,230,72ZM94,58h68V48a10,10,0,0,0-10-10H104A10,10,0,0,0,94,48ZM38,72v42.79A186,186,0,0,0,128,138a185.91,185.91,0,0,0,90-23.22V72a2,2,0,0,0-2-2H40A2,2,0,0,0,38,72ZM218,200V128.37A198.12,198.12,0,0,1,128,150a198.05,198.05,0,0,1-90-21.62V200a2,2,0,0,0,2,2H216A2,2,0,0,0,218,200Z"/></symbol>
+<symbol id="moedas" viewBox="0 0 256 256"><path d="M230.33,141.06a24.43,24.43,0,0,0-21.24-4.23l-41.84,9.62A28,28,0,0,0,140,112H89.94a31.82,31.82,0,0,0-22.63,9.37L44.69,144H16A16,16,0,0,0,0,160v40a16,16,0,0,0,16,16H120a7.93,7.93,0,0,0,1.94-.24l64-16a6.94,6.94,0,0,0,1.19-.4L226,182.82l.44-.2a24.6,24.6,0,0,0,3.93-41.56ZM16,160H40v40H16Zm203.43,8.21-38,16.18L119,200H56V155.31l22.63-22.62A15.86,15.86,0,0,1,89.94,128H140a12,12,0,0,1,0,24H112a8,8,0,0,0,0,16h32a8.32,8.32,0,0,0,1.79-.2l67-15.41.31-.08a8.6,8.6,0,0,1,6.3,15.9ZM164,96a36,36,0,0,0,5.9-.48,36,36,0,1,0,28.22-47A36,36,0,1,0,164,96Zm60-12a20,20,0,1,1-20-20A20,20,0,0,1,224,84ZM164,40a20,20,0,0,1,19.25,14.61,36,36,0,0,0-15,24.93A20.42,20.42,0,0,1,164,80a20,20,0,0,1,0-40Z"/></symbol>
+<symbol id="moedas-g" viewBox="0 0 256 256"><path d="M229.12,142.65a22.43,22.43,0,0,0-19.55-3.88l-45.24,10.4A26,26,0,0,0,140,114H89.94a29.78,29.78,0,0,0-21.21,8.79L45.52,146H16A14,14,0,0,0,2,160v40a14,14,0,0,0,14,14H120a6,6,0,0,0,1.46-.18l64-16a7.16,7.16,0,0,0,.89-.3L225.17,181l.33-.15a22.6,22.6,0,0,0,3.62-38.18ZM14,200V160a2,2,0,0,1,2-2H42v44H16A2,2,0,0,1,14,200Zm206.28-30-38.2,16.27L119.26,202H54V154.49l23.21-23.22A17.88,17.88,0,0,1,89.94,126H140a14,14,0,0,1,0,28H112a6,6,0,0,0,0,12h32a6,6,0,0,0,1.34-.15l67-15.41.24-.06A10.6,10.6,0,0,1,220.28,170ZM164,94a34.54,34.54,0,0,0,7.28-.78,34,34,0,1,0,25.46-42.43A34,34,0,1,0,164,94Zm62-10a22,22,0,1,1-22-22A22,22,0,0,1,226,84ZM164,38a21.94,21.94,0,0,1,21.51,17.49,34,34,0,0,0-15.38,25.65A22,22,0,1,1,164,38Z"/></symbol>
+<symbol id="atraso-g" viewBox="0 0 256 256"><path d="M208,34H182V24a6,6,0,0,0-12,0V34H86V24a6,6,0,0,0-12,0V34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34ZM48,46H74V56a6,6,0,0,0,12,0V46h84V56a6,6,0,0,0,12,0V46h26a2,2,0,0,1,2,2V82H46V48A2,2,0,0,1,48,46ZM208,210H48a2,2,0,0,1-2-2V94H210V208A2,2,0,0,1,208,210Zm-51.76-77.76L136.48,152l19.76,19.76a6,6,0,1,1-8.48,8.48L128,160.48l-19.76,19.76a6,6,0,0,1-8.48-8.48L119.52,152,99.76,132.24a6,6,0,1,1,8.48-8.48L128,143.52l19.76-19.76a6,6,0,1,1,8.48,8.48Z"/></symbol>
+<symbol id="equipe-g" viewBox="0 0 256 256"><path d="M243.6,148.8a6,6,0,0,1-8.4-1.2A53.58,53.58,0,0,0,192,126a6,6,0,0,1,0-12,26,26,0,1,0-25.18-32.5,6,6,0,0,1-11.62-3,38,38,0,1,1,59.91,39.63A65.69,65.69,0,0,1,244.8,140.4,6,6,0,0,1,243.6,148.8ZM189.19,213a6,6,0,0,1-2.19,8.2,5.9,5.9,0,0,1-3,.81,6,6,0,0,1-5.2-3,59,59,0,0,0-101.62,0,6,6,0,1,1-10.38-6A70.1,70.1,0,0,1,103,182.55a46,46,0,1,1,50.1,0A70.1,70.1,0,0,1,189.19,213ZM128,178a34,34,0,1,0-34-34A34,34,0,0,0,128,178ZM70,120a6,6,0,0,0-6-6A26,26,0,1,1,89.18,81.49a6,6,0,1,0,11.62-3,38,38,0,1,0-59.91,39.63A65.69,65.69,0,0,0,11.2,140.4a6,6,0,1,0,9.6,7.2A53.58,53.58,0,0,1,64,126,6,6,0,0,0,70,120Z"/></symbol>
+<symbol id="recibo" viewBox="0 0 256 256"><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></symbol>
+<symbol id="recibo-g" viewBox="0 0 256 256"><path d="M182,104a6,6,0,0,1-6,6H80a6,6,0,0,1,0-12h96A6,6,0,0,1,182,104Zm-6,26H80a6,6,0,0,0,0,12h96a6,6,0,0,0,0-12Zm54-74V208a6,6,0,0,1-2.85,5.1,5.93,5.93,0,0,1-3.15.9,6,6,0,0,1-2.68-.63L192,198.71l-29.32,14.66a6,6,0,0,1-5.36,0L128,198.71,98.68,213.37a6,6,0,0,1-5.36,0L64,198.71,34.68,213.37A6,6,0,0,1,26,208V56A14,14,0,0,1,40,42H216A14,14,0,0,1,230,56Zm-12,0a2,2,0,0,0-2-2H40a2,2,0,0,0-2,2V198.29l23.32-11.66a6,6,0,0,1,5.36,0L96,201.29l29.32-14.66a6,6,0,0,1,5.36,0L160,201.29l29.32-14.66a6,6,0,0,1,5.36,0L218,198.29Z"/></symbol>
+<symbol id="predio" viewBox="0 0 256 256"><path d="M24,104H48v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16H208V104h24a8,8,0,0,0,4.19-14.81l-104-64a8,8,0,0,0-8.38,0l-104,64A8,8,0,0,0,24,104Zm40,0H96v64H64Zm80,0v64H112V104Zm48,64H160V104h32ZM128,41.39,203.74,88H52.26ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208Z"/></symbol>
+<symbol id="predio-g" viewBox="0 0 256 256"><path d="M24,102H50v68H32a6,6,0,0,0,0,12H224a6,6,0,0,0,0-12H206V102h26a6,6,0,0,0,3.14-11.11l-104-64a6,6,0,0,0-6.28,0l-104,64A6,6,0,0,0,24,102Zm38,0H98v68H62Zm84,0v68H110V102Zm48,68H158V102h36ZM128,39l82.8,51H45.2ZM246,208a6,6,0,0,1-6,6H16a6,6,0,0,1,0-12H240A6,6,0,0,1,246,208Z"/></symbol>
+<symbol id="espera" viewBox="0 0 256 256"><path d="M200,75.64V40a16,16,0,0,0-16-16H72A16,16,0,0,0,56,40V76a16.07,16.07,0,0,0,6.4,12.8L114.67,128,62.4,167.2A16.07,16.07,0,0,0,56,180v36a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V180.36a16.09,16.09,0,0,0-6.35-12.77L141.27,128l52.38-39.6A16.05,16.05,0,0,0,200,75.64ZM72,40H184V75.64L178.23,80H77.33L72,76Zm56,78L98.67,96h58.4Zm56,98H72V180l48-36v24a8,8,0,0,0,16,0V144.08l48,36.28Z"/></symbol>
+<symbol id="iguais" viewBox="0 0 256 256"><path d="M224,160a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,160ZM40,104H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16Z"/></symbol>
+<symbol id="sobe-g" viewBox="0 0 256 256"><path d="M238,56v64a6,6,0,0,1-12,0V70.48l-85.76,85.76a6,6,0,0,1-8.48,0L96,120.49,28.24,188.24a6,6,0,0,1-8.48-8.48l72-72a6,6,0,0,1,8.48,0L136,143.51,217.52,62H168a6,6,0,0,1,0-12h64A6,6,0,0,1,238,56Z"/></symbol>
+<symbol id="porcento" viewBox="0 0 256 256"><path d="M205.66,61.64l-144,144a8,8,0,0,1-11.32-11.32l144-144a8,8,0,0,1,11.32,11.31ZM50.54,101.44a36,36,0,0,1,50.92-50.91h0a36,36,0,0,1-50.92,50.91ZM56,76A20,20,0,1,0,90.14,61.84h0A20,20,0,0,0,56,76ZM216,180a36,36,0,1,1-10.54-25.46h0A35.76,35.76,0,0,1,216,180Zm-16,0a20,20,0,1,0-5.86,14.14A19.87,19.87,0,0,0,200,180Z"/></symbol>
+<symbol id="porcento-g" viewBox="0 0 256 256"><path d="M204.24,60.23l-144,144a6,6,0,0,1-8.48-8.48l144-144a6,6,0,1,1,8.48,8.49ZM52,100A34,34,0,1,1,76,110,33.78,33.78,0,0,1,52,100Zm2-24a22,22,0,1,0,6.44-15.56A21.86,21.86,0,0,0,54,76ZM214,180A34,34,0,1,1,204,156,33.78,33.78,0,0,1,214,180Zm-12,0a21.87,21.87,0,0,0-6.44-15.56h0A22,22,0,1,0,202,180Z"/></symbol>
+<symbol id="cofre" viewBox="0 0 256 256"><path d="M192,116a12,12,0,1,1-12-12A12,12,0,0,1,192,116ZM152,64H112a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm96,48v32a24,24,0,0,1-24,24h-2.36l-16.21,45.38A16,16,0,0,1,190.36,224H177.64a16,16,0,0,1-15.07-10.62L160.65,208h-57.3l-1.92,5.38A16,16,0,0,1,86.36,224H73.64a16,16,0,0,1-15.07-10.62L46,178.22a87.69,87.69,0,0,1-21.44-48.38A16,16,0,0,0,16,144a8,8,0,0,1-16,0,32,32,0,0,1,24.28-31A88.12,88.12,0,0,1,112,32H216a8,8,0,0,1,0,16H194.61a87.93,87.93,0,0,1,30.17,37c.43,1,.85,2,1.25,3A24,24,0,0,1,248,112Zm-16,0a8,8,0,0,0-8-8h-3.66a8,8,0,0,1-7.64-5.6A71.9,71.9,0,0,0,144,48H112A72,72,0,0,0,58.91,168.64a8,8,0,0,1,1.64,2.71L73.64,208H86.36l3.82-10.69A8,8,0,0,1,97.71,192h68.58a8,8,0,0,1,7.53,5.31L177.64,208h12.72l18.11-50.69A8,8,0,0,1,216,152h8a8,8,0,0,0,8-8Z"/></symbol>
+<symbol id="cofre-g" viewBox="0 0 256 256"><path d="M190,116a10,10,0,1,1-10-10A10,10,0,0,1,190,116ZM152,66H112a6,6,0,0,0,0,12h40a6,6,0,0,0,0-12Zm94,46v32a22,22,0,0,1-22,22h-3.77l-16.68,46.71A14,14,0,0,1,190.36,222H177.64a14,14,0,0,1-13.19-9.29L162.06,206H101.94l-2.39,6.71A14,14,0,0,1,86.36,222H73.64a14,14,0,0,1-13.19-9.29L47.76,177.18a85.72,85.72,0,0,1-21.47-50.24A18,18,0,0,0,14,144a6,6,0,0,1-12,0,30,30,0,0,1,24.19-29.43A86.1,86.1,0,0,1,112,34H216a6,6,0,0,1,0,12H187.82a85.92,85.92,0,0,1,35.12,39.83c.6,1.38,1.16,2.77,1.68,4.18A22,22,0,0,1,246,112Zm-12,0a10,10,0,0,0-10-10h-3.66a6,6,0,0,1-5.73-4.2,71.4,71.4,0,0,0-2.68-7.19A74,74,0,0,0,144,46H112A74,74,0,0,0,57.44,170a5.81,5.81,0,0,1,1.22,2l13.09,36.64A2,2,0,0,0,73.64,210H86.36a2,2,0,0,0,1.89-1.33L92.06,198a6,6,0,0,1,5.65-4h68.58a6,6,0,0,1,5.65,4l3.81,10.69a2,2,0,0,0,1.89,1.33h12.72a2,2,0,0,0,1.89-1.33L210.35,158a6,6,0,0,1,5.65-4h8a10,10,0,0,0,10-10Z"/></symbol>
+<symbol id="calend" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></symbol>
+<symbol id="calend-g" viewBox="0 0 256 256"><path d="M208,34H182V24a6,6,0,0,0-12,0V34H86V24a6,6,0,0,0-12,0V34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34ZM48,46H74V56a6,6,0,0,0,12,0V46h84V56a6,6,0,0,0,12,0V46h26a2,2,0,0,1,2,2V82H46V48A2,2,0,0,1,48,46ZM208,210H48a2,2,0,0,1-2-2V94H210V208A2,2,0,0,1,208,210Z"/></symbol>
+<symbol id="certo" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+<symbol id="certo-g" viewBox="0 0 256 256"><path d="M172.24,99.76a6,6,0,0,1,0,8.48l-56,56a6,6,0,0,1-8.48,0l-24-24a6,6,0,0,1,8.48-8.48L112,151.51l51.76-51.75A6,6,0,0,1,172.24,99.76ZM230,128A102,102,0,1,1,128,26,102.12,102.12,0,0,1,230,128Zm-12,0a90,90,0,1,0-90,90A90.1,90.1,0,0,0,218,128Z"/></symbol>
+<symbol id="sacola" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a48,48,0,0,1-96,0,8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0Z"/></symbol>
+<symbol id="sacola-g" viewBox="0 0 256 256"><path d="M216,42H40A14,14,0,0,0,26,56V200a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V56A14,14,0,0,0,216,42Zm2,158a2,2,0,0,1-2,2H40a2,2,0,0,1-2-2V56a2,2,0,0,1,2-2H216a2,2,0,0,1,2,2ZM174,88a46,46,0,0,1-92,0,6,6,0,0,1,12,0,34,34,0,0,0,68,0,6,6,0,0,1,12,0Z"/></symbol>
+<symbol id="papel" viewBox="0 0 256 256"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></symbol>
+<symbol id="papel-g" viewBox="0 0 256 256"><path d="M212.24,83.76l-56-56A6,6,0,0,0,152,26H56A14,14,0,0,0,42,40V216a14,14,0,0,0,14,14H200a14,14,0,0,0,14-14V88A6,6,0,0,0,212.24,83.76ZM158,46.48,193.52,82H158ZM200,218H56a2,2,0,0,1-2-2V40a2,2,0,0,1,2-2h90V88a6,6,0,0,0,6,6h50V216A2,2,0,0,1,200,218Zm-34-82a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h64A6,6,0,0,1,166,136Zm0,32a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h64A6,6,0,0,1,166,168Z"/></symbol>
+<symbol id="ampulheta-g" viewBox="0 0 256 256"><path d="M198,75.64V40a14,14,0,0,0-14-14H72A14,14,0,0,0,58,40V76a14.06,14.06,0,0,0,5.6,11.2L118,128,63.6,168.8A14.06,14.06,0,0,0,58,180v36a14,14,0,0,0,14,14H184a14,14,0,0,0,14-14V180.36a14.08,14.08,0,0,0-5.56-11.17L138,128l54.49-41.19A14.08,14.08,0,0,0,198,75.64ZM70,40a2,2,0,0,1,2-2H184a2,2,0,0,1,2,2V75.64a2,2,0,0,1-.79,1.6L178.9,82H76.67L70.8,77.6A2,2,0,0,1,70,76Zm58,80.49L92.67,94H163Zm58,59.87V216a2,2,0,0,1-2,2H72a2,2,0,0,1-2-2V180a2,2,0,0,1,.8-1.6L122,140v28a6,6,0,0,0,12,0V140.06l51.21,38.7A2,2,0,0,1,186,180.36Z"/></symbol>
+<symbol id="conversa-g" viewBox="0 0 256 256"><path d="M229.93,186.58A78,78,0,0,0,168.16,74.42,78,78,0,1,0,26.07,138.58L18.58,164A14,14,0,0,0,36,181.42l25.46-7.49a78,78,0,0,0,26.39,7.63,78,78,0,0,0,106.77,40.37L220,229.42A14,14,0,0,0,237.42,212ZM62,161.5a6.05,6.05,0,0,0-1.69.24l-27.77,8.17a2,2,0,0,1-2.48-2.48l8.17-27.77a6.05,6.05,0,0,0-.47-4.53,66,66,0,1,1,27.08,27.08A6,6,0,0,0,62,161.5Zm155.71,26.16,8.17,27.77a2,2,0,0,1-2.48,2.48l-27.77-8.17a6.06,6.06,0,0,0-4.53.47,66,66,0,0,1-90-28.4,77.92,77.92,0,0,0,71-94.68,66,66,0,0,1,46.07,96A6.05,6.05,0,0,0,217.74,187.66Z"/></symbol>
+<symbol id="alerta-g" viewBox="0 0 256 256"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,192a90,90,0,1,1,90-90A90.1,90.1,0,0,1,128,218Zm-6-82V80a6,6,0,0,1,12,0v56a6,6,0,0,1-12,0Zm16,36a10,10,0,1,1-10-10A10,10,0,0,1,138,172Z"/></symbol>
+<symbol id="calc" viewBox="0 0 256 256"><path d="M80,120h96a8,8,0,0,0,8-8V64a8,8,0,0,0-8-8H80a8,8,0,0,0-8,8v48A8,8,0,0,0,80,120Zm8-48h80v32H88ZM200,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V40A16,16,0,0,0,200,24Zm0,192H56V40H200ZM100,148a12,12,0,1,1-12-12A12,12,0,0,1,100,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,148Zm-80,40a12,12,0,1,1-12-12A12,12,0,0,1,100,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,188Z"/></symbol>
+<symbol id="calc-g" viewBox="0 0 256 256"><path d="M176,58H80a6,6,0,0,0-6,6v48a6,6,0,0,0,6,6h96a6,6,0,0,0,6-6V64A6,6,0,0,0,176,58Zm-6,48H86V70h84Zm30-80H56A14,14,0,0,0,42,40V216a14,14,0,0,0,14,14H200a14,14,0,0,0,14-14V40A14,14,0,0,0,200,26Zm2,190a2,2,0,0,1-2,2H56a2,2,0,0,1-2-2V40a2,2,0,0,1,2-2H200a2,2,0,0,1,2,2ZM98,148a10,10,0,1,1-10-10A10,10,0,0,1,98,148Zm40,0a10,10,0,1,1-10-10A10,10,0,0,1,138,148Zm40,0a10,10,0,1,1-10-10A10,10,0,0,1,178,148ZM98,188a10,10,0,1,1-10-10A10,10,0,0,1,98,188Zm40,0a10,10,0,1,1-10-10A10,10,0,0,1,138,188Zm40,0a10,10,0,1,1-10-10A10,10,0,0,1,178,188Z"/></symbol>
+<symbol id="duvida" viewBox="0 0 256 256"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+<symbol id="duvida-g" viewBox="0 0 256 256"><path d="M138,180a10,10,0,1,1-10-10A10,10,0,0,1,138,180ZM128,74c-21,0-38,15.25-38,34v4a6,6,0,0,0,12,0v-4c0-12.13,11.66-22,26-22s26,9.87,26,22-11.66,22-26,22a6,6,0,0,0-6,6v8a6,6,0,0,0,12,0v-2.42c18.11-2.58,32-16.66,32-33.58C166,89.25,149,74,128,74Zm102,54A102,102,0,1,1,128,26,102.12,102.12,0,0,1,230,128Zm-12,0a90,90,0,1,0-90,90A90.1,90.1,0,0,0,218,128Z"/></symbol>
+<symbol id="camera-g" viewBox="0 0 256 256"><path d="M208,58H179.21L165,36.67A6,6,0,0,0,160,34H96a6,6,0,0,0-5,2.67L76.78,58H48A22,22,0,0,0,26,80V192a22,22,0,0,0,22,22H208a22,22,0,0,0,22-22V80A22,22,0,0,0,208,58Zm10,134a10,10,0,0,1-10,10H48a10,10,0,0,1-10-10V80A10,10,0,0,1,48,70H80a6,6,0,0,0,5-2.67L99.21,46h57.57L171,67.33A6,6,0,0,0,176,70h32a10,10,0,0,1,10,10ZM128,90a42,42,0,1,0,42,42A42,42,0,0,0,128,90Zm0,72a30,30,0,1,1,30-30A30,30,0,0,1,128,162Z"/></symbol>
+<symbol id="chave-g" viewBox="0 0 256 256"><path d="M240,210H222V131.17l5.76,5.76a6,6,0,0,0,8.48-8.49L137.9,30.09a14,14,0,0,0-19.8,0L19.76,128.44a6,6,0,0,0,8.48,8.49L34,131.17V210H16a6,6,0,0,0,0,12H240a6,6,0,0,0,0-12ZM46,119.17l80.58-80.59a2,2,0,0,1,2.84,0L210,119.17V210H158V152a6,6,0,0,0-6-6H104a6,6,0,0,0-6,6v58H46ZM146,210H110V158h36Z"/></symbol>
+<symbol id="gente-g" viewBox="74 8 108 240"><circle cx="128" cy="34" r="22"/><path d="M104 66h48a26 26 0 0 1 26 26v58a9 9 0 0 1-18 0v-50h-4v132a11 11 0 0 1-22 0v-76h-12v76a11 11 0 0 1-22 0V100h-4v50a9 9 0 0 1-18 0V92a26 26 0 0 1 26-26z"/></symbol>
+<symbol id="botijao-g" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M88 80V32h80v48M128 56v24"/><rect x="56" y="80" width="144" height="128" rx="44"/><path d="M56 144h144M88 208v24h80v-24"/></g></symbol>
+<symbol id="geladeira-g" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><rect x="56" y="24" width="144" height="200" rx="20"/><path d="M56 100h144M92 56v12M92 132v36M84 224v12M172 224v12"/></g></symbol>
+</defs></svg>
+<style>
+nav{display:flex;width:fit-content;max-width:calc(100% - 32px);gap:4px;margin:20px auto 0;padding:5px;border:1px solid var(--line);border-radius:16px;background:#0b1528cc}
+nav a{display:flex;align-items:center;gap:9px;color:var(--soft);text-decoration:none;font-weight:600;font-size:16px;padding:10px 20px;border-radius:11px;min-height:46px}
+nav a[aria-current]{background:var(--painel);color:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+@media(max-width:560px){nav a{padding:8px 11px;font-size:14px;line-height:1.2}nav a:first-child{flex:none;max-width:136px}}
+svg{display:block}
+</style>
+<nav aria-label="Abas"><a href="#calculadora"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#calc"/></svg>Meu empréstimo</a><a href="#por-que"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#duvida"/></svg>Por que o juro é tão alto?</a></nav>
+<main id="v1">
+
+<style>
+.top{display:grid;gap:24px;margin-top:22px}
+.form{background:var(--card);border:1px solid var(--line);padding:clamp(18px,2.6vw,30px);border-radius:18px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px;margin-bottom:16px}.form h2{font-size:25px;margin:0 0 12px}.form h2~h2{border-top:2px solid var(--line);padding-top:20px;margin-top:22px}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:600;font-size:17px;padding:0;margin-bottom:4px}
+.g8{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px;margin:18px 0}
+.g8 label,.g label{display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.g8 input,.g8 select,.g input{height:56px;margin:0!important;padding:0 16px!important;font-size:16px}
+select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23bcc8de' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;text-overflow:ellipsis}
+.g8 select{padding-right:36px!important}
+@media(max-width:900px){.g8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g8{grid-template-columns:minmax(0,1fr)}}
+.g8.dois{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}.g8.tres{margin:10px 0;align-items:end}.g8.tres button{height:56px}@media(max-width:600px){.g8.dois{grid-template-columns:minmax(0,1fr)}}.ps{margin:26px 0 4px}@media(max-width:600px){#rows input{font-size:16px;padding-left:5px;padding-right:3px}#rows input[type=date]{font-size:14px;letter-spacing:-.03em}#rows input::-webkit-calendar-picker-indicator{margin:0;padding:0;width:14px}}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt label{flex:1 1 150px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;background:var(--campo);padding:10px 14px;min-height:50px;cursor:pointer}
+.opt label:has(:checked){border-color:var(--redtxt);background:var(--painel)}
+.opt input,.row input[type=checkbox]{accent-color:#9cc4ff;width:20px;height:20px;min-height:0;margin:0;flex:none}
+.row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,.7fr) 52px;gap:6px;align-items:center;margin-bottom:6px}
+.row input:not([type=checkbox]){margin:0;padding:6px;font-size:16px}.row button{padding:0}.row.h{font-size:13px;font-weight:600;line-height:1.15}
+.row input[type=checkbox]{justify-self:center}
+#rows{max-height:340px;overflow-y:auto;padding:3px}
+.file{display:inline-flex;align-items:center;border-radius:6px;min-height:44px;font-size:16px}
+.file:focus-within{outline:3px solid var(--redtxt);outline-offset:2px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.poster{background:linear-gradient(155deg,#1b3361,#0e1a33 60%);border:1px solid #a9c4ff40;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px #0007}.poster h2,.poster #r2{color:#fff;margin:0!important;padding:24px clamp(18px,3vw,32px) 8px}.poster #r2{padding:0 clamp(18px,3vw,32px) 24px}.poster .quadro{padding:clamp(8px,1vw,12px) clamp(18px,3vw,32px) clamp(20px,3vw,32px)}
+.poster h2{margin-bottom:10px;max-width:none}#r2{font-size:clamp(18px,2.4vw,23px);font-weight:600;margin-bottom:26px;max-width:none}
+.poster .big{color:var(--am);font-size:clamp(46px,7vw,76px);line-height:1;overflow-wrap:anywhere}
+.quadro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}#dir{display:flow-root}#dir>:last-child{display:block}
+.torres{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,32px);align-items:end}
+.torre{text-align:center;font-weight:600;line-height:1.2}
+.bl{display:flex;flex-direction:column;justify-content:center;background:#47597f;color:#fff;padding:4px;font-size:clamp(14px,1.8vw,17px)}
+.torre>.bl:first-child,.solta+.bl{border-radius:12px 12px 0 0}.bl strong,.solta strong{display:block;font-size:clamp(23px,3.4vw,36px);font-weight:500;line-height:1.05}
+.bl.j{background:var(--red);color:#fff}.solta{padding:6px 0}
+.torre p{color:var(--ink);border-top:2px solid #ffffff80;padding-top:10px;margin:0;font-size:clamp(16px,2vw,20px)}.torre p strong{display:block;font-size:clamp(23px,3.4vw,36px);font-weight:500;line-height:1.1}
+@media(max-width:820px){.torre p{display:flex;flex-direction:column;min-height:88px}.torre p strong{margin-top:auto!important}}
+.pago{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.pago h3{font-size:21px;margin-bottom:12px}
+.pg{margin-bottom:12px}.pg b{display:flex;justify-content:space-between;gap:10px;font-size:18px}
+.pg i{display:block;height:30px;border-radius:4px;background:var(--neutro);margin-top:4px}.pg.j i{background:var(--red)}
+.quita{background:#ffffff12;padding:14px 16px;border-radius:8px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;align-items:center;margin:16px 0;font-size:18px}
+.quita b{font:700 36px/1 Montserrat,"Century Gothic",sans-serif;color:var(--ink)}
+.err{background:transparent;padding:18px 22px;margin:0;max-width:none}
+.poster button{background:var(--ink);color:#0b1628}
+@media(max-width:820px){.quadro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.form{padding:16px}.row{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,.6fr) 40px;gap:4px}}
+</style>
+<header class="band"><div class="in">
+<h1>Quanto esse empréstimo te custou de verdade?</h1>
+<p style="margin-top:10px">Não sabe a taxa? Sem problema. Com o valor que você pegou e as parcelas, a conta sai sozinha.</p>
+<div class="top">
+<form class="form" id="form">
+<p class="small" id="exemplo"><strong>Exemplo preenchido:</strong> celular de R$ 2.000 em 30 vezes. Troque pelos seus números.</p>
+<div class="g8" id="g8">
+<label><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#papel"/></svg>Tipo de empréstimo</span><select id="tipo"><option value="pessoal">Empréstimo pessoal</option><option value="veiculo">Financiamento de veículo</option><option value="inss">Consignado INSS</option><option value="publico">Consignado servidor</option><option value="privado">Consignado CLT</option><option value="casa">Financiamento da casa</option><option value="outro">Outro</option></select></label>
+<label><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#predio"/></svg>Banco</span><select id="banco"></select></label>
+<label><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#sacola"/></svg>Para que foi o dinheiro?</span><select id="uso"><option value="celular">Celular</option><option value="tv">TV ou eletrodoméstico</option><option value="moto">Moto</option><option value="carro">Carro</option><option value="casa">Casa ou apartamento</option><option value="mala">Viagem ou festa</option><option value="saude">Saúde</option><option value="conta">Conta ou outra dívida</option><option value="outra">Outra coisa</option></select></label>
+<label><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#moedas"/></svg><span id="lv">Quanto você recebeu</span></span><input id="valor" inputmode="decimal" autocomplete="off"></label>
+<label><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#calend"/></svg>Total de parcelas</span><input id="prazo" inputmode="numeric" autocomplete="off"></label>
+<label class="soigual"><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#espera"/></svg>Quando venceu a 1ª?</span><select id="car"><option value="1">1 mês depois</option><option value="2">2 meses depois</option><option value="3">3 meses depois</option><option value="4">4 meses depois</option></select></label>
+<label><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#iguais"/></svg>Como são as parcelas?</span><select id="modo"><option value="igual">Sempre iguais</option><option value="sac">Diminuem todo mês</option><option value="lista">Mudaram ou antecipei</option></select></label>
+<label class="soigual"><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#recibo"/></svg><span id="lp">Valor da parcela</span></span><input id="parcela" inputmode="decimal" autocomplete="off"></label>
+<label class="soigual"><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#certo"/></svg>Quantas já pagou</span><input id="pagas" inputmode="numeric" autocomplete="off"></label>
+</div>
+<p class="small" id="dica"></p>
+
+<div id="lista" hidden>
+<h3 class="ps">1. Quando começou</h3><p class="small">Opcional, mas deixa a conta mais certa.</p>
+<div class="g8 dois"><label><span class="l">Dia em que pegou o dinheiro</span><input id="inicio" type="date"></label><label><span class="l">Vencimento da 1ª parcela</span><input id="primeira" type="date"></label></div>
+<h3 class="ps">2. O que você já pagou</h3><p class="small">Pagou várias iguais? Preencha aqui e o site cria as linhas.</p>
+<div class="g8 tres"><label><span class="l">Quantas parcelas</span><input id="lq" inputmode="numeric" autocomplete="off" placeholder="Ex.: 5"></label><label><span class="l">Valor de cada uma</span><input id="lval" inputmode="decimal" autocomplete="off" placeholder="Ex.: 155,00"></label><button type="button" id="lote">Criar as linhas</button></div>
+<p class="small">Pagou um valor diferente ou adiantou? Use uma linha para cada pagamento. Se um pagamento só quitou 3 parcelas, coloque 3 na última coluna.</p>
+<div class="row h"><span>Dia do pagamento</span><span>Valor pago</span><span>Quitou quantas?</span><span></span></div>
+<div id="rows"></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0"><button type="button" class="lite" id="add">Adicionar um pagamento</button><button type="button" class="lite" id="limpa">Apagar tudo</button></div>
+<p class="small" id="aviso" style="margin:10px 0 0"></p>
+<h3 class="ps">3. O que ainda falta pagar</h3><p id="fx" style="margin:0 0 10px"></p>
+<div class="g8 dois" id="fg"><label><span class="l">Valor da próxima parcela</span><input id="resto" inputmode="decimal" autocomplete="off"></label></div>
+</div>
+<p class="small" style="margin:14px 0 0">Seus números ficam só no seu navegador. Não são salvos nem enviados.</p>
+</form>
+
+<section class="poster" aria-live="polite">
+<p class="err" id="erro" hidden></p>
+<div id="res">
+<h2 id="r1"></h2><p id="r2"></p>
+<div class="quadro"><div class="torres" id="cena"></div><div id="dir">
+<p style="margin:0;font-size:20px;font-weight:600">Você paga a mais, só de juros e taxas:</p>
+<div class="big" id="rj"></div>
+<div class="pago" id="pago"></div>
+<button type="button" id="copia">Copiar resumo</button></div></div>
+</div></section>
+</div></div></header>
+
+<style>
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:24px}
+.ic{fill:currentColor;flex:none}.cd div{display:grid;justify-items:center;text-align:center;align-content:start}
+.cd svg{height:84px;width:84px}.cd small{font-size:15px}.cd span{font-weight:600;font-size:19px;line-height:1.2}.cd b{font:700 58px/1 Montserrat,"Century Gothic",sans-serif;margin-top:10px}
+.cresce,.eixo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,4vw,48px)}
+.cresce{height:300px;border-bottom:2px solid #ffffff66;margin-top:18px}.eixo{font-weight:600;text-align:center;padding-top:10px}
+.col{display:flex;gap:4px;align-items:flex-end;height:100%}
+.col span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-weight:600;font-size:clamp(13px,1.7vw,18px);white-space:nowrap;height:100%}
+.col i{display:block;background:var(--red);border-radius:6px 6px 0 0;margin-top:4px}.col span+span i{background:var(--azul)}
+.chave{display:flex;flex-wrap:wrap;gap:8px 28px;font-weight:600;margin-top:18px}.chave i{display:inline-block;width:22px;height:22px;border-radius:5px;background:var(--red);vertical-align:-4px;margin-right:9px}.chave span+span i{background:var(--azul)}
+@media(max-width:640px){.cresce,.eixo{grid-template-columns:repeat(3,minmax(0,1fr))}.cresce>:nth-child(even),.eixo>:nth-child(even){display:none}}
+@media(max-width:640px){.cd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band paper"><div class="in"><h2 id="et"></h2><div class="cd" id="ec"></div>
+<p class="fonte"><strong>Fonte:</strong> gás, <a href="https://sobralemrevista.com.br/2026/12/18/botijao-de-gas-tera-aumento-de-icms-a-partir-de-fevereiro-de-2027/">ANP, 6 a 12/12/2026</a>. Gasolina a R$ 6,45, tanque de 50 litros, <a href="https://jcam.com.br/noticias/gasolina-cai-015-na-semana-e-custa-em-media-r-645-nos-postos-diz-a-anp/">ANP, 13 a 19/12/2026</a>. Mês de comida, alimentos básicos para um adulto, média de 27 capitais, <a href="https://distribuidorasdealimentos.com.br/cesta-basica-brasil">Dieese, novembro de 2026</a> (não é a cesta pronta do mercado). Carro, Fiat Mobi ou Renault Kwid em promoção, <a href="https://www.tnh1.com.br/noticia/nid/carros-mais-baratos-do-brasil-custam-ainda-menos-em-dezembro-veja-lista/">dezembro de 2026</a>. Moto, <a href="https://theriders.com.br/honda-cg-160-2027-veja-quanto-custa-cada-versao-e-o-que-mudou-na-linha/">Tabela Fipe, dezembro de 2026</a>. TV e geladeira: preço aproximado em lojas online, dezembro de 2026.</p></div></section>
+<section class="band"><div class="in"><h2 id="gt"></h2><p id="gp" style="margin-top:10px"></p><div class="chave"><span><i></i>Sua dívida, sem pagar nada</span><span><i></i>O mesmo dinheiro na caixinha</span></div><div class="cresce" id="gc"></div><div class="eixo" id="gx"></div>
+<p class="fonte"><strong>Fonte:</strong> a taxa da dívida é calculada com os números que você preencheu. Caixinha a 100% do CDI, de 13,65% ao ano em dezembro de 2026, antes do imposto (<a href="https://www.boaconta.com.br/rendimento/nubank/caixinha/">Boa Conta</a>).</p></div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;margin-top:22px;align-items:start}
+.bar{margin-bottom:18px}.bar b>:last-child,.gr b>:last-child{flex:none;white-space:nowrap}.bar b{align-items:flex-end}.bar b{display:flex;justify-content:space-between;gap:12px;margin-bottom:4px}
+.bar span{display:block;height:44px;border-radius:10px;background:var(--red)}
+.bar.ok span{background:var(--azul)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band paper"><div class="in">
+<h2 id="jt"></h2>
+<p id="jp" style="margin:10px 0 20px"></p><div id="jb"></div><div class="g"><label><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#cofre"/></svg>Guardar por mês</span><input id="guarda" inputmode="decimal" placeholder="igual à parcela" autocomplete="off"></label>
+<label><span class="l"><svg class="ic " viewBox="0 0 256 256" aria-hidden="true"><use href="#porcento"/></svg>CDI ao ano (%)</span><input id="cdi" inputmode="decimal" autocomplete="off"></label></div>
+<p class="small">Quer simular outro valor? Digite em "Guardar por mês". Se deixar em branco, uso o valor da sua parcela.</p><p class="fonte"><strong>Fonte:</strong> CDI de 13,65% ao ano em dezembro de 2026, o mesmo que a caixinha comum do Nubank paga (<a href="https://www.boaconta.com.br/rendimento/nubank/caixinha/">Boa Conta</a>). O imposto de renda já está descontado. O CDI muda, então é estimativa, não promessa.</p>
+</div></section>
+
+<style>
+.bk{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:10px;align-items:center;margin-bottom:6px;font-size:16px}
+.bk span{height:22px;background:var(--claro);border-radius:6px}.bk b{text-align:right}
+.bk.eu{font-weight:600}.bk.eu span{background:var(--red)}.bk.md span{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
+@media(max-width:440px){.bk{grid-template-columns:98px minmax(0,1fr) 62px;font-size:14px}}
+</style>
+<section class="band" id="cmp" ><div class="in">
+<h2 id="ct"></h2>
+<div id="cb" style="margin-top:12px"></div>
+<h3 style="margin-top:30px;font-size:24px">Cuidado antes de se irritar com o banco</h3><p>São médias. O banco cobra de cada pessoa conforme o risco, a renda, a garantia e o relacionamento.</p>
+<div class="exp" style="margin-top:16px"><div><h3>Sua taxa está maior?</h3><p>Pode ser seu score, falta de garantia ou o momento em que você pegou. Seguro e tarifa na parcela também contam.</p></div>
+<div><h3>Sua taxa está menor?</h3><p>Pode ser que seu relacionamento com o banco já tenha te dado um desconto.</p></div>
+<div><h3>Dá para trocar de banco?</h3><p>Você pode pedir. Mas o banco novo não é obrigado a te aceitar, nem a cobrar a média.</p></div></div>
+<p class="fonte" id="cf"></p>
+</div></section>
+
+<style>
+.do{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:22px}
+
+#frase{border:1px solid var(--line);border-radius:8px;padding:14px;max-width:none}
+@media(max-width:820px){.do{grid-template-columns:minmax(0,1fr)}}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+</style>
+<section class="band paper"><div class="in">
+<h2>O que dá para fazer agora</h2>
+<div class="do">
+<div><svg class="ic gde" viewBox="0 0 256 256" aria-hidden="true"><use href="#cofre-g"/></svg><h3>Sobrou dinheiro? Compare antes de guardar</h3><p id="d1"></p></div>
+<div><svg class="ic gde" viewBox="0 0 256 256" aria-hidden="true"><use href="#calend-g"/></svg><h3>Peça o desconto para antecipar</h3><p>Pagando antes, você tem direito a desconto proporcional nos juros (Código de Defesa do Consumidor, art. 52). O desconto por parcela costuma ser maior nas últimas. Muitos bancos mostram esse valor no próprio aplicativo.</p></div>
+<div><svg class="ic gde" viewBox="0 0 256 256" aria-hidden="true"><use href="#ampulheta-g"/></svg><h3>Não troque parcela alta por prazo longo</h3><p>Parcela menor com mais meses pode sair mais cara no total. Compare sempre o total a pagar, não só a parcela.</p></div>
+</div>
+<details style="margin-top:26px"><summary>Como a conta é feita e de onde vêm os dados</summary>
+<p>A taxa é a que faz todas as parcelas, trazidas ao dia do empréstimo, darem exatamente o valor que você recebeu. Ela inclui imposto, tarifa e seguro que estejam na parcela.</p>
+<p>Com a data do empréstimo e de todos os pagamentos, a conta usa os dias reais. Sem elas, supõe uma parcela por mês. O que falta é contado mês a mês depois do último pagamento da lista.</p>
+<p>Em parcelas que diminuem (SAC), cada uma tem uma parte fixa da dívida mais os juros sobre o que falta. Com a última parcela paga, o site calcula as outras. A TR e o aumento do seguro com a idade não entram, então o total real costuma ser maior.</p>
+<p>O valor para quitar é uma estimativa na data do último pagamento. O número oficial é o do banco.</p>
+<p>Médias por banco: Banco Central, semana de 7 a 11/12/2026, consultadas em <a href="https://simuladoresfinanceiros.com.br/credito/taxas-de-juros/emprestimo-pessoal" style="color:inherit">Simuladores Financeiros</a>. Não são atualizadas sozinhas. Um contrato antigo pode ter sido feito com juros de mercado diferentes. CDI de 13,65% ao ano, dezembro de 2026.</p>
+<p>Na simulação de juntar, os depósitos são no fim de cada mês, com imposto de 22,5% a 15% sobre o rendimento, conforme o tempo. O preço do que você queria comprar pode subir nesse período, e isso não entra na conta.</p>
+<p>Ferramenta educativa. Não é recomendação de investimento nem oferta de crédito.</p></details>
+</div></section>
+
+</main>
+<main id="v2" hidden>
+<style>
+.podio{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.5vw,18px);align-items:end;margin-top:20px}
+.podio>div{text-align:center}.podio svg{height:clamp(44px,9vw,84px);width:100%;margin-bottom:8px}
+.podio i{display:block;white-space:nowrap;font:700 clamp(17px,4vw,42px)/1 Montserrat,"Century Gothic",sans-serif;color:#fff;background:var(--red);padding-top:10px;border-radius:12px 12px 0 0}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.seg button{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);border-radius:99px;padding:10px 20px}.seg button[aria-pressed=true]{background:var(--ink);color:#0b1628;box-shadow:none}
+.pf{font:700 clamp(24px,3.4vw,34px)/1.2 Montserrat,"Century Gothic",sans-serif;margin:28px 0 0;max-width:none}
+.bl strong,.solta strong,.torre p strong{margin-top:7px}.poster .big{margin-top:10px!important}.placar b{margin:12px 0 4px}.podio i{font-size:clamp(17px,3.4vw,36px)!important;padding-top:7px!important}.podio{min-height:clamp(270px,26vw,310px)}.podio i{transition:height .7s ease}
+.nomes{border-color:#ffffff66!important;border-width:2px!important;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.5vw,18px);border-top:5px solid var(--ink);padding-top:8px;text-align:center;font-weight:600;font-size:clamp(13px,1.9vw,19px);line-height:1.15}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px;margin-top:26px}
+.exp p{margin:0}
+.metodo{background:var(--paper);border-radius:16px;border:1px solid var(--line);padding:22px 24px;margin-top:28px}.metodo p{max-width:none}.metodo p:last-child{margin:0}
+</style>
+<header class="band"><div class="in"><h1>Por que o juro é tão alto no Brasil?</h1>
+<p style="margin-top:14px;font-size:20px">Escolha o tipo de empréstimo e veja para onde vai o seu juro:</p>
+<div class="seg" role="group" aria-label="Tipo de empréstimo" id="seg"><button type="button" data-t="pessoal">Empréstimo pessoal</button><button type="button" data-t="consig">Consignado</button><button type="button" data-t="todos">Todo o crédito do país</button></div>
+<p id="pf" class="pf"></p>
+<div class="podio" id="podio"></div>
+<div class="nomes"><span>Custo do dinheiro</span><span>Calote</span><span>Gastos do banco</span><span>Impostos</span><span>Margem do banco</span></div>
+<p id="pn" style="margin:26px 0 0;font-size:20px;max-width:none"></p>
+<div class="exp" id="pe"></div>
+<div class="metodo"><h3>Como esse número foi feito</h3><p id="pm"></p><p><strong>Atenção:</strong> <span id="pa"></span></p></div>
+<p class="fonte" id="ps"></p>
+</div></header>
+<style>
+.turma{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:12px clamp(3px,.6vw,8px);margin:24px 0}.turma{color:var(--neutro)}.turma svg{width:100%;height:auto;transition:color .4s}
+.jogo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}.ctl{display:grid;gap:20px}
+.ctl label{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-size:18px}.ctl b{display:block;font-size:26px;font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px;min-height:44px!important;padding:0!important;border:0!important;background:transparent!important;cursor:grab;--p:50%}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:linear-gradient(90deg,var(--red) var(--p),#ffffff26 var(--p))}
+input[type=range]::-moz-range-track{height:12px;border-radius:9px;background:linear-gradient(90deg,var(--red) var(--p),#ffffff26 var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-10px;border-radius:50%;background:#fff;border:7px solid var(--red);box-shadow:0 3px 12px #000a}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:7px solid var(--red);box-shadow:0 3px 12px #000a}
+.placar{background:linear-gradient(155deg,#1b3361,#0e1a33);border:1px solid #a9c4ff40;color:var(--ink);border-radius:16px;padding:22px 26px;font-size:19px;display:flex;flex-direction:column;justify-content:center}.placar b{display:block;font:700 72px/1 Montserrat,"Century Gothic",sans-serif;color:var(--am)}
+@media(max-width:820px){.jogo{grid-template-columns:minmax(0,1fr)}.turma{grid-template-columns:repeat(12,minmax(0,1fr))}}
+</style>
+<section class="band paper"><div class="in"><h2>Seja o banco por um minuto</h2>
+<p style="margin-top:10px">Você emprestou R$ 100 para cada uma destas 24 pessoas. Arraste os botões e veja quanto precisa cobrar só para não ter prejuízo.</p>
+<div class="turma" id="turma" role="img" aria-label="24 pessoas. Em vermelho, as que não pagam."></div>
+<div class="jogo"><div class="ctl"><label>Quantas não vão pagar? (em vermelho)<b id="kv"></b><input type="range" id="k" min="0" max="10" value="2"></label>
+<label>Selic, o juro básico do país<b id="sv"></b><input type="range" id="s" min="2" max="20" step="0.25" value="13.75"></label></div>
+<div class="placar" aria-live="polite">Para empatar, você cobra de todo mundo<b id="jv"></b>ao ano<p id="jx" style="margin:12px 0 0"></p></div></div>
+<p style="margin-top:20px;max-width:none">Na vida real, o juro é bem maior: 63,9% ao ano, em média, para as famílias. Ainda entram gastos, impostos e margem, e linhas como o cartão têm muito mais calote.</p>
+<p class="fonte"><strong>Fonte:</strong> simulação nossa. Supõe que quem não paga não devolve nada. Juro médio das famílias no crédito livre em novembro de 2026: Banco Central, via <a href="https://melhorinvestimento.net/noticias/inadimplencia-recorde-novembro-2026-bc">Melhor Investimento</a>.</p>
+</div></section>
+<style>
+.gr{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:16px}
+.gr svg{height:54px;width:54px}.gr b{display:flex;justify-content:space-between;gap:10px;font-size:18px}.gr i{display:block;height:30px;background:var(--red);border-radius:8px;margin-top:4px}
+.volta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.volta div{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:20px 14px;font-weight:600;font-size:19px;line-height:1.2;display:grid;gap:10px;justify-items:center;text-align:center;align-content:start}
+.volta svg{height:64px;width:64px}
+@media(max-width:700px){.volta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band"><div class="in"><h2>Quando o banco tem garantia, o juro despenca</h2>
+<div class="two"><div><p>No consignado, a parcela sai direto do benefício ou do salário. No carro e na casa, o banco pode tomar o bem. O risco de ficar sem receber cai, e o juro cai junto.</p>
+<p>No empréstimo pessoal, normalmente não tem nada segurando. E cobrar na Justiça demora: um estudo do Banco Mundial de 2020 estimou que se recuperavam cerca de 18 centavos por dólar em casos de falência de empresas no Brasil.</p>
+</div><div id="gar"></div></div><p class="fonte"><strong>Fonte:</strong> taxa do meio entre os bancos, ao mês, Banco Central, 7 a 11/12/2026 (casa: novembro de 2026, mais a TR), via <a href="https://simuladoresfinanceiros.com.br/credito/taxas-de-juros/consignado">Simuladores Financeiros</a>. Recuperação na Justiça: Banco Mundial, 2020, via <a href="https://www.gazetadopovo.com.br/economia/juros-cobrados-consumidor-40-vezes-maior-selic/">Gazeta do Povo</a>.</p></div></section>
+<section class="band paper"><div class="in"><h2>Vai pegar o empréstimo CLT?</h2>
+<p style="margin-top:12px;max-width:none">É o empréstimo de quem tem carteira assinada: a parcela sai do salário. Desde junho de 2026, dá para oferecer parte do FGTS e da rescisão como garantia. Nesse caso, o juro não pode passar de <strong>1,99% ao mês</strong>.</p>
+<p style="margin:20px 0 14px;font-size:20px;font-weight:600">Quanto se paga só de juros em R$ 5.000 divididos em 24 vezes:</p>
+<div id="clt"></div>
+<div class="exp"><div><h3>Pergunte pela garantia</h3><p>Sem ela, não existe um teto fixo. Peça a proposta com e sem garantia e compare o total a pagar.</p></div>
+<div><h3>Se for demitido, a dívida continua</h3><p>Com garantia, parte da rescisão, do FGTS e até a multa inteira podem ir para o banco, bem na hora em que você mais precisa.</p></div>
+<div><h3>Serve para trocar dívida cara</h3><p>Pode valer a pena para quitar cartão ou empréstimo pessoal. Para fazer uma dívida nova, a conta da caixinha continua valendo.</p></div></div>
+<p class="fonte"><strong>Fonte:</strong> teto de 1,99% e garantias (até 35% das verbas rescisórias, 10% do FGTS e 100% da multa), Resoluções CGCONSIG/MTE de 2026, via <a href="https://www.barbieriadvogados.com/credito-do-trabalhador-2025-guia-completo-dos-direitos-e-limites-do-novo-consignado-clt/">Barbieri Advogados</a>. Taxas do meio, 3,50% (CLT) e 6,60% (pessoal) ao mês, Banco Central, 7 a 11/12/2026, via <a href="https://simuladoresfinanceiros.com.br/credito/taxas-de-juros/consignado">Simuladores Financeiros</a>. Conta nossa, com parcelas fixas e sem tarifas.</p></div></section>
+<section class="band"><div class="in"><h2>O calote vira uma bola de neve</h2>
+<div class="volta" id="volta"></div>
+<p style="margin-top:20px">Em novembro de 2026, 8 de cada 100 reais emprestados às famílias no crédito livre estavam atrasados há mais de 90 dias. É o recorde da série do Banco Central. E 82 de cada 100 famílias tinham alguma dívida, mesmo que em dia.</p><p class="fonte"><strong>Fonte:</strong> atraso, Banco Central, via <a href="https://melhorinvestimento.net/noticias/inadimplencia-recorde-novembro-2026-bc">Melhor Investimento</a>. Famílias com dívida, <a href="https://portaldocomercio.org.br/acoes-institucionais/cnc-endividamento-volta-a-subir-e-atinge-818-dos-brasileiros-em-novembro/">CNC, novembro de 2026</a>.</p></div></section>
+<style>
+.hist{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);margin-top:20px}
+#hf{font-size:clamp(22px,3.2vw,32px);font-weight:500;line-height:1.2;min-height:2.4em;max-width:none;margin:0 0 18px}
+.palco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,36px)}
+.palco>div{text-align:center;font-weight:600;border-radius:14px;padding:16px 8px;background:#ffffff08;transition:background .5s}.palco>.vez{background:var(--claro)}
+.tubo{height:190px;width:min(76px,70%);margin:0 auto 12px;border-radius:12px;background:#ffffff14;display:flex;align-items:flex-end;overflow:hidden}
+.tubo i{display:block;width:100%;height:30%;background:var(--ink);transition:height 1.2s ease}.tubo.s i{background:var(--red)}
+#hg{height:190px;margin-bottom:12px;display:grid;grid-template-columns:repeat(4,auto);justify-content:center;align-content:center;gap:12px clamp(4px,1vw,14px)}#hg svg{height:80px;width:36px;transition:opacity .8s,transform .8s}#hg .foi{opacity:.18;transform:translateY(8px)}
+.palco em{display:block;font-style:normal;font-size:clamp(20px,2.8vw,28px);font-weight:500;line-height:1.2}
+.pts{display:flex;align-items:center;gap:4px;margin-top:18px;flex-wrap:wrap}.pts button{background:transparent;color:var(--ink);min-width:44px;padding:0 10px}.pts .b{padding:0;width:44px}.pts .b::before{content:"";display:block;width:14px;height:14px;border-radius:50%;margin:auto;background:var(--neutro)}.pts .b[aria-current]::before{background:var(--red)}.pts #hp{margin-left:auto;box-shadow:inset 0 0 0 1px var(--ink)}
+@media(max-width:520px){.tubo,#hg{height:140px}#hg svg{height:58px;width:17px}.palco{font-size:14px}}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}.dupla>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}.dupla p{max-width:none}
+.troca{position:relative;overflow:hidden;height:128px;display:flex;justify-content:space-between;align-items:center;margin:8px 0 16px}.troca .ic{width:72px;height:72px}
+.voa{position:absolute;padding:5px 11px;border-radius:20px;font-weight:500;white-space:nowrap;font-size:15px}
+.voa.v1{background:var(--azul);color:var(--pt);top:8px;left:84px;animation:ida 6s infinite}.voa.v2{background:var(--red);color:#fff;bottom:8px;right:84px;animation:volta 6s infinite}
+@keyframes ida{0%{opacity:0;left:60px}8%{opacity:1}42%{opacity:1;left:calc(100% - 175px)}50%,100%{opacity:0;left:calc(100% - 175px)}}
+@keyframes volta{0%,48%{opacity:0;right:60px}56%{opacity:1}90%{opacity:1;right:calc(100% - 215px)}100%{opacity:0;right:calc(100% - 215px)}}
+.pib{height:46px;border-radius:12px;background:#ffffff0d;overflow:hidden;box-shadow:inset 0 0 0 2px var(--line)}.pib i{display:flex;align-items:center;padding-left:14px;height:100%;width:83.7%;background:var(--red);color:#fff;font-style:normal;font-weight:500;white-space:nowrap;animation:enche 7s infinite}
+@keyframes enche{0%{width:0}35%,100%{width:83.7%}}
+.fala{display:grid;gap:14px;margin:14px 0}.fala q{quotes:none;background:var(--claro);border-radius:16px 16px 16px 3px;padding:14px 16px;font-weight:600;animation:pula 6s infinite}.fala q:nth-child(2){animation-delay:2s;border-radius:16px 16px 3px 16px;margin-left:24px}.fala q:nth-child(3){animation-delay:4s}
+@keyframes pula{0%,28%,100%{transform:none}10%{transform:translateY(-7px)}}
+#sel.para *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.voa.v1{left:84px}.voa.v2{right:84px}}
+@media(max-width:820px){.dupla{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band paper" id="sel"><div class="in"><h2>E a Selic, por que é alta?</h2>
+<p style="margin-top:10px">A Selic é o juro básico do país. Quando ela sobe, quase todo empréstimo fica mais caro. Veja para que ela serve:</p>
+<div class="hist"><p id="hf"></p><div class="palco" id="palco">
+<div><div class="tubo"><i id="h0"></i></div>Os preços sobem<em id="t0"></em></div>
+<div><div class="tubo s"><i id="h1"></i></div>A Selic está<em id="t1"></em></div>
+<div><div id="hg"></div>Gente comprando<em id="t2"></em></div></div>
+<div class="pts"><span id="pt" style="display:flex"></span><button type="button" id="hp">Pausar</button></div></div>
+<div class="dupla"><div><h3>O governo também pega emprestado</h3>
+<div class="troca"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#cofre-g"/></svg><span class="voa v1">empresta R$ 100</span><span class="voa v2">devolve R$ 100 + juros</span><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><use href="#predio-g"/></svg></div>
+<p>Quando gasta mais do que arrecada, o governo pega dinheiro emprestado e paga juros. Se o Brasil produzisse R$ 100 em um ano, a dívida seria de R$&nbsp;84:</p>
+<div class="pib"><i>R$ 84 de dívida</i></div>
+<p style="margin:14px 0 0">Se quem empresta acha que o risco aumentou, pode pedir um juro maior.</p></div>
+<div><h3>Os economistas não concordam sobre o culpado</h3><div class="fala"><q>É o governo, que gasta demais.</q><q>É a meta de inflação, que é baixa demais e exige juro alto.</q><q>São os juros altos lá fora, que puxam os nossos.</q></div>
+<p style="margin:0">E tem um círculo: juro alto também faz a dívida do governo crescer.</p></div></div>
+<p class="fonte"><strong>Fonte:</strong> Selic de 13,75% ao ano em dezembro de 2026, <a href="https://economicnewsbrasil.com.br/2026/12/09/taxa-selic-de-dezembro-2026/">decisão do Copom</a>. Dívida de 83,7% do PIB em outubro de 2026, Banco Central, via <a href="https://18horas.com.br/brasil/divida-bruta-do-governo-geral-avanca-para-837-do-pib-em-outubro-aponta-banco-central/">18 Horas</a>. Opiniões: gastos do governo, <a href="https://blogdoibre.fgv.br/posts/os-juros-elevados-brasileiros">FGV Ibre</a>; meta de inflação e juros lá fora, <a href="https://jornal.usp.br/wp-content/uploads/2026/01/NPE-082-interativo-1.pdf">Made/USP</a>. A animação é uma simplificação.</p>
+</div></section>
+<section class="band"><div class="in"><h2>E o que pesa na sua taxa?</h2>
+<div class="exp"><div><svg class="ic gde" viewBox="0 0 256 256" aria-hidden="true"><use href="#sobe-g"/></svg><h3>Costuma aumentar</h3><p>Nome sujo, renda difícil de comprovar, não ter garantia, já dever muito e pegar no aperto sem comparar.</p></div>
+<div><svg class="ic gde" viewBox="0 0 256 256" aria-hidden="true"><use href="#certo-g"/></svg><h3>Costuma diminuir</h3><p>Conta em dia, renda comprovada, garantia, parcela descontada em folha e mais de uma proposta na mão.</p></div>
+<div><svg class="ic gde" viewBox="0 0 256 256" aria-hidden="true"><use href="#alerta-g"/></svg><h3>Cuidado com a garantia</h3><p>O juro é menor porque o risco passa para você. Se não pagar, pode perder o carro ou a casa.</p></div></div>
+<p style="margin-top:26px"><a class="file" href="#calculadora" style="text-decoration:none">Ver quanto paguei de juros</a></p>
+
+</div></section>
+</main>
+
+<script>
+/*CALC*/
+function taxa(pv,fl){const f=r=>fl.reduce((s,c)=>s+c.v/Math.pow(1+r,c.t),0)-pv;
+ if(!(pv>0)||fl.reduce((s,c)=>s+c.v,0)<pv-0.005)return null;
+ let a=0,b=1;while(f(b)>0&&b<1e4)b*=2;if(f(b)>0)return null;
+ for(let i=0;i<200;i++){const m=(a+b)/2;f(m)>0?a=m:b=m}return(a+b)/2}
+function raiox(pv,pagos,futuros){const r=taxa(pv,[...pagos,...futuros]);if(r===null)return null;
+ const S=x=>x.reduce((s,c)=>s+c.v,0),t0=pagos.reduce((m,c)=>Math.max(m,c.t),0);
+ const saldo=futuros.reduce((s,c)=>s+c.v/Math.pow(1+r,c.t-t0),0),pago=S(pagos),total=pago+S(futuros);
+ return{r,ano:Math.pow(1+r,12)-1,pago,total,juros:total-pv,falta:total-pago,saldo,jurosPagos:Math.min(pago,Math.max(0,pago-(pv-saldo)))}}
+function junta(dep,n,cdi){const i=Math.pow(1+cdi,1/12)-1;let s=0;
+ for(let k=0;k<n;k++){const d=k*30.4375,ir=d<=180?.225:d<=360?.2:d<=720?.175:.15;s+=dep*(1+(Math.pow(1+i,k)-1)*(1-ir))}return s}
+function meses(alvo,dep,cdi){if(!(dep>0))return null;for(let n=1;n<=600;n++)if(junta(dep,n,cdi)>=alvo)return n;return null}
+function num(x){const mil=/\bmil\b/i.test(String(x??''))?1000:1;let s=String(x??'').replace(/[^\d,.]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s===''?NaN:Number(s)*mil}
+/*FIM*/
+{
+const $=i=>document.getElementById(i),R=(v,c)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:c??0,minimumFractionDigits:c??0}),P=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:2,minimumFractionDigits:2})+'%',P0=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:0})+'%';
+const B=['Caixa','Banco do Brasil','Itaú','Bradesco','Santander','Nubank','Inter','C6','Pan','BMG','Agibank','PicPay','Mercado Pago','Safra','BV','Crefisa','Banrisul','Sicredi'];
+const T={pessoal:{n:'empréstimo pessoal',m:6.60,b:{Caixa:3.90,'Banco do Brasil':3.68,'Itaú':4.27,Bradesco:5.23,Santander:3.64,Nubank:6.60,Inter:1.73,C6:2.71,Pan:8.64,BMG:15.08,Agibank:8.65,PicPay:9.89,'Mercado Pago':8.95,Safra:1.61,Crefisa:12.47}},
+veiculo:{n:'financiamento de veículo',m:1.85,b:{Caixa:1.14,'Banco do Brasil':1.13,'Itaú':1.97,Bradesco:1.75,Santander:1.95,Inter:1.73,C6:1.98,Pan:2.76,BV:2.20,Safra:1.69}},
+inss:{n:'consignado INSS',m:1.82,b:{Caixa:1.84,'Banco do Brasil':1.82,'Itaú':1.79,Bradesco:1.84,Santander:1.85,Nubank:1.57,Inter:1.71,C6:1.87,Pan:1.76,BMG:1.82,Agibank:1.71,PicPay:1.76,Safra:1.68}},
+publico:{n:'consignado de servidor',m:1.84,b:{Caixa:1.77,'Banco do Brasil':1.78,'Itaú':1.78,Bradesco:1.74,Santander:1.84,Nubank:1.55,Inter:1.72,C6:1.82,Pan:1.92,BMG:2.24,Agibank:1.68,PicPay:1.72,Safra:1.70}},
+privado:{n:'consignado CLT',m:3.50,b:{Caixa:3.13,'Banco do Brasil':2.87,'Itaú':3.56,Bradesco:3.64,Santander:2.65,Nubank:3.78,Inter:3.42,C6:4.19,Pan:4.43,BMG:3.77,Agibank:4.13,PicPay:3.98,'Mercado Pago':3.09,Safra:3.09}},
+casa:{n:'financiamento da casa',m:.84,b:{Caixa:.64,'Banco do Brasil':.86,'Itaú':.94,Bradesco:.93,Santander:.94,Inter:.76,Banrisul:.83,Sicredi:.84}}};
+$('banco').innerHTML=[...B,'Outro banco'].map(b=>`<option>${b}</option>`).join('');
+const ids=['uso','valor','prazo','tipo','banco','parcela','pagas','car','inicio','primeira','resto','guarda','cdi'];
+let st={f:{uso:'celular',valor:'2.000',prazo:'30',tipo:'pessoal',banco:'Nubank',parcela:'155',pagas:'12',car:'1',inicio:'',primeira:'',resto:'',guarda:'',cdi:'13,65'},modo:'igual',rows:[],tocou:false},resumo='';
+const svg=(id,c,cl)=>`<svg viewBox="0 0 256 256" class="ic ${cl||''}" ${c?`style="color:${c}"`:''} aria-hidden="true"><use href="#${id}-g"/></svg>`;
+const vazia=()=>({d:'',v:'',q:'1',p:true});
+function desenhaRows(){$('rows').innerHTML=st.rows.map((_,i)=>`<div class="row" data-i="${i}"><input type="date" data-k="d" aria-label="Data, linha ${i+1}"><input data-k="v" inputmode="decimal" aria-label="Valor, linha ${i+1}"><input data-k="q" inputmode="numeric" aria-label="Quitou quantas parcelas, linha ${i+1}"><button type="button" class="lite" aria-label="Remover linha ${i+1}">×</button></div>`).join('');
+ $('rows').querySelectorAll('.row').forEach((e,i)=>e.querySelectorAll('input').forEach(x=>{const k=x.dataset.k;x.value=st.rows[i][k]}))}
+function poe(){ids.forEach(i=>$(i).value=st.f[i]);$('modo').value=st.modo;desenhaRows();calcula()}
+const dia=s=>{const[a,m,d]=s.split('-').map(Number);return Date.UTC(a,m-1,d)/864e5};
+const mes=(s,k)=>{let[a,m,d]=s.split('-').map(Number);m+=k;a+=Math.floor((m-1)/12);m=((m-1)%12+12)%12+1;const u=new Date(Date.UTC(a,m,0)).getUTCDate();return`${a}-${String(m).padStart(2,'0')}-${String(Math.min(d,u)).padStart(2,'0')}`};
+const tempo=m=>{if(m<24)return m===1?'1 mês':`${m} meses`;const a=Math.floor(m/12),r=m%12;return`${a} anos`+(r?` e ${r===1?'1 mês':r+' meses'}`:'')};
+function lista(n){const rs=st.rows.filter(r=>num(r.v)>0),dt=!!st.f.inicio&&rs.length>0&&rs.every(r=>r.d),ord=dt?[...rs].sort((a,b)=>a.d<b.d?-1:1):rs,q=r=>Math.max(1,Math.round(num(r.q)||1));
+ const l=ord.map((r,i)=>({t:dt?(dia(r.d)-dia(st.f.inicio))/30.4375:i+1,v:num(r.v),q:q(r)})),tot=l.reduce((s,x)=>s+x.q,0),nor=l.filter(x=>x.q===1),ct=v=>nor.filter(x=>x.v===v).length,sug=nor.reduce((m,x)=>!m||ct(x.v)>=ct(m)?x.v:m,0);
+ return{l,dt,tot,ex:n-tot,sug,mist:rs.some(r=>r.d)&&!dt}}
+function fluxo(){const pv=num(st.f.valor),n=Math.round(num(st.f.prazo)),casa=['casa','veiculo'].includes(st.f.tipo);
+ if(!(pv>0))return{e:casa?'Informe o valor financiado, sem a entrada.':'Informe quanto você recebeu.'};if(!(n>0&&n<=600))return{e:'Informe o total de parcelas do contrato (até 600).'};
+ if(st.modo!=='lista'){const p=num(st.f.parcela),k=Math.round(num(st.f.pagas)||0),c=Number(st.f.car)-1||0;if(!(p>0))return{e:'Informe o valor da parcela.'};if(k>n)return{e:`Você marcou ${k} parcelas pagas, mas o contrato tem ${n}.`};
+  let v=()=>p;
+  if(st.modo==='sac'){const A=pv/n,j=Math.max(1,k),i=(p-A)/(pv-(j-1)*A);if(i<=0)return{e:`Com parcelas que diminuem, cada uma teria que ser maior que ${R(A)}. Confira os números ou escolha "Sempre iguais".`};v=x=>A+i*(pv-(x-1)*A)}
+  const a=Array.from({length:n},(_,i)=>({t:i+1+c,v:v(i+1)}));return{pv,n,k,pagos:a.slice(0,k),fut:a.slice(k)}}
+ const{l,dt,tot,ex,sug}=lista(n);if(!l.length)return{e:'Coloque pelo menos um pagamento no passo 2.'};
+ if(l.some(x=>x.t<=0))return{e:'Tem pagamento com data igual ou anterior ao dia em que você pegou o dinheiro.'};
+ if(ex<0)return{e:`Os pagamentos somam ${tot} parcelas, mas o contrato tem ${n}. Confira a coluna "Quitou quantas?".`};
+ const rv=num(st.f.resto)>0?num(st.f.resto):sug;if(ex>0&&!(rv>0))return{e:'Falta o passo 3: coloque o valor da próxima parcela.'};
+ const ult=Math.max(...l.map(x=>x.t)),fut=[];let prox=ult+1;
+ if(dt){prox=st.f.primeira?(dia(st.f.primeira)-dia(st.f.inicio))/30.4375:1;while(prox<=ult+.25)prox++}
+ for(let j=0;j<ex;j++)fut.push({t:prox+j,v:rv});
+ return{pv,n,k:tot,pagos:l,fut}}
+function rotulos(){const t=st.f.tipo,fin=t==='casa'||t==='veiculo',n=Math.round(num(st.f.prazo))||0,k=num(st.f.pagas)||0;
+ $('lv').textContent=fin?'Valor financiado':'Quanto você recebeu';$('lp').textContent=st.modo==='sac'?(k>0?'Última parcela que pagou':'Valor da 1ª parcela'):'Valor da parcela';
+ $('dica').textContent=(t==='casa'?'Valor financiado é o preço da casa menos a entrada. Se o contrato diz SAC, a parcela diminui todo mês. Se diz Price, escolha "Sempre iguais". ':t==='veiculo'?'Valor financiado é o preço do veículo menos a entrada. ':'Use o valor que caiu na sua conta, não o valor do contrato. ')+(st.modo==='lista'?'':'A 1ª parcela venceu 45 ou 60 dias depois? Escolha 2 meses. Isso muda bastante a taxa.');
+ if(st.modo!=='lista')return;const{l,ex,sug,mist,dt}=lista(n),val=num(st.f.resto)>0?num(st.f.resto):sug;
+ $('aviso').textContent=mist?'Para usar as datas, preencha o dia em que pegou o dinheiro e a data de todos os pagamentos. Por enquanto, estou contando um pagamento por mês.':dt?'Usando as datas dos pagamentos.':'';
+ $('fg').hidden=!l.length||ex<=0;$('resto').placeholder=sug?`${R(sug,2)} (a mais comum)`:'Veja no próximo boleto';
+ $('fx').textContent=!l.length?'Primeiro, preencha o que você já pagou.':ex<0?'Tem parcela a mais no passo 2.':ex===0?'Nada. Você já pagou todas.':`Faltam ${ex} de ${n} parcelas. ${val?`Estou contando ${ex} de ${R(val,2)}. Se for outro valor, corrija aqui:`:'Quanto é cada uma? Veja no próximo boleto ou no aplicativo do banco:'}`}
+let dados=null;
+function torres(){if(!dados)return;const{pv,total,juros,cap}=dados,tag=(t,v)=>`${t}<strong>${R(v)}</strong>`,lado=innerWidth>820&&$('dir').offsetHeight;
+ const monta=H=>{const hp=H*pv/total,hj=H-hp,bl=(k,a,t,v)=>a>=62?`<div class="bl ${k}" style="height:${a}px">${tag(t,v)}</div>`:`<div class="bl ${k}" style="height:${Math.max(3,a)}px;padding:0"></div>`;
+  const base=bl('',hp,'O que você pegou',pv)+(hp<62?`<div class="solta">${tag('O que você pegou',pv)}</div>`:''),topo=juros<.5?'':(hj<62?`<div class="solta">${tag('Juros e taxas',juros)}</div>`:'')+bl('j',hj,'Juros e taxas',juros);
+  $('cena').innerHTML=`<div class="torre">${base}<p>${cap}<strong>${R(pv)}</strong></p></div><div class="torre">${topo}${base}<p>Com o empréstimo<strong>${R(total)}</strong></p></div>`};
+ monta(340);if(lado){let H=340;for(let i=0;i<3;i++){const d=lado-$('cena').offsetHeight;if(Math.abs(d)<1)break;H=Math.max(200,H+d);monta(H)}}}
+const olho=new ResizeObserver(()=>torres());olho.observe($('dir'));
+function calcula(){
+ document.querySelectorAll('.soigual').forEach(e=>e.hidden=st.modo==='lista');rotulos();$('lista').hidden=st.modo!=='lista';$('exemplo').hidden=st.tocou;
+ const x=fluxo(),z=x.e?null:raiox(x.pv,x.pagos,x.fut),e=x.e||(z?'':'As parcelas somam menos do que você recebeu. Confira os valores e o número de parcelas.');
+ $('erro').hidden=!e;$('erro').textContent=e;$('res').hidden=!!e;
+ document.querySelectorAll('#v1 section.band').forEach(s=>s.hidden=!!e);if(e)return;
+ const quitou=z.falta<=0.005,vz=z.total/x.pv,sai=quitou?'saiu':'vai sair',u=st.f.uso,A=R(x.pv),T2=R(z.total);
+ const nome={celular:`O celular de ${A} ${sai} por ${T2}`,tv:`A compra de ${A} ${sai} por ${T2}`,mala:`A viagem de ${A} ${sai} por ${T2}`,moto:`Os ${A} financiados na moto ${quitou?'viraram':'vão virar'} ${T2}`,carro:`Os ${A} financiados no carro ${quitou?'viraram':'vão virar'} ${T2}`,casa:`Os ${A} financiados na casa ${quitou?'viraram':'vão virar'} ${T2}`}[u]||`Você pegou ${A} e ${quitou?'pagou':'vai pagar'} ${T2}`;
+ $('r1').textContent=nome;
+ const q=Math.floor(vz+1e-6),so=z.total-q*x.pv;
+ $('r2').textContent=u==='celular'&&q>=2?`Com esse dinheiro, dava para comprar ${q} celulares iguais${so>=1?` e ainda sobravam ${R(so)}`:''}.`:vz>=4?`É mais de ${q} vezes o que você pegou.`:vz>3?'É mais que o triplo do que você pegou.':vz>2?'É mais que o dobro do que você pegou.':vz>=1.5?'Você devolve tudo e ainda paga pelo menos metade de novo.':`São ${R(z.juros)} a mais do que você pegou.`;
+ dados={pv:x.pv,total:z.total,juros:z.juros,cap:['celular','tv','mala'].includes(u)?'Se pagasse à vista':['casa','carro','moto'].includes(u)?'O que você financiou':'O que você pegou'};
+ $('rj').textContent=R(z.juros);
+ const ab=Math.max(0,z.pago-z.jurosPagos),W=v=>Math.max(1,v/z.pago*100),quit=z.falta<=0.005;
+ $('pago').innerHTML=(z.pago>0?`<h3>${quit?'Você já pagou tudo':`Você já pagou ${x.k} de ${x.n} parcelas`}. Foram ${R(z.pago)}:</h3><div class="pg j"><b><span>Virou juros e taxas</span><span>${R(z.jurosPagos)}</span></b><i style="width:${W(z.jurosPagos)}%"></i></div><div class="pg"><b><span>Diminuiu sua dívida</span><span>${R(ab)}</span></b><i style="width:${W(ab)}%"></i></div>`:'<h3>Você ainda não pagou nenhuma parcela.</h3>')+(quit?'':`<div class="quita"><span>Para quitar agora, cerca de</span><b>${R(z.saldo)}</b></div>${z.pago>0&&z.saldo>x.pv+1?'<p>Você ainda deve mais do que pegou: o que pagou até agora não cobriu os juros.</p>':''}<p>Se for até o fim, ainda saem ${R(z.falta)} do seu bolso.</p>${st.f.tipo==='casa'?'<p>O total real costuma ser maior: a TR corrige a dívida e o seguro muda com a idade.</p>':''}`);
+ torres();
+ const J=z.juros,an=J/849.43>=24,E=[['carro',69990,'carro popular zero km','carros populares zero km'],['moto',22531,'moto CG 160 zero km','motos CG 160 zero km'],['geladeira',2700,'geladeira duplex','geladeiras duplex'],['tv',2100,'TV de 50 polegadas','TVs de 50 polegadas'],['comida',an?849.43*12:849.43,an?'ano de comida para 1 pessoa':'mês de comida para 1 pessoa',an?'anos de comida para 1 pessoa':'meses de comida para 1 pessoa'],['bomba',322.5,'tanque cheio de gasolina','tanques cheios de gasolina'],['botijao',115.62,'botijão de gás','botijões de gás']].map(e=>[...e,Math.floor(J/e[1]+1e-9)]).filter(e=>e[4]>=1&&(e[4]<=60||e[0]==='comida'||e[0]==='carro')).slice(0,4);
+ $('et').textContent=`Com os ${R(J)} de juros, dava para comprar ${E.length>1?'uma destas opções':'isto'}:`;
+ $('ec').innerHTML=E.map(e=>`<div>${svg(e[0])}<b>${e[4].toLocaleString('pt-BR')}</b><span>${e[4]===1?e[2]:e[3]}</span><small>cerca de ${R(e[1])} ${e[0]==='comida'?(an?'por ano':'por mês'):e[4]>1?'cada':''}</small></div>`).join('');$('ec').closest('section').hidden=!E.length;
+ const cdi=Math.min(1,(num(st.f.cdi)||13.65)/100),media=z.total/x.n,g=num(st.f.guarda)>0?num(st.f.guarda):media,m=meses(x.pv,g,cdi),acum=junta(g,x.n,cdi),pode=!['saude','conta'].includes(st.f.uso);
+ const mm=m?tempo(m):'',eh=['casa','carro','moto'].includes(u);
+ $('jt').textContent=!m?'Guardando esse valor, demoraria demais para juntar':pode?`Guardando ${R(g)} por mês, você juntava tudo em ${mm}`:'Não dava para esperar? Então olhe para a próxima vez';
+ $('jp').textContent=!m?'Tente aumentar o valor guardado por mês.':pode?u==='casa'?`Mas casa é diferente: enquanto junta, você paga aluguel, e o imóvel pode subir de preço. Use só como referência. O que costuma ajudar é dar uma entrada maior e amortizar quando sobrar dinheiro.`:eh?`Seria o valor financiado, sem dever nada a ninguém. Se você precisava do veículo para trabalhar, a conta muda: a renda que ele traz também entra.`:`Era o preço à vista, sem dever nada a ninguém. E se continuasse guardando por ${tempo(x.n)}, o prazo do empréstimo, teria cerca de ${R(acum)} na caixinha.`:`Em emergência, comparar com investimento não é justo: você precisava do dinheiro na hora. O que ajuda é ter reserva. Guardando ${R(g)} por mês depois de quitar, em ${mm} você teria ${R(x.pv)} para o próximo aperto.`;
+ const mx=Math.max(m||0,x.n);
+ const c1=Math.pow(1+cdi,1/12)-1,G=[0,3,6,9,12].map(k=>[k?k+' meses':'Hoje',100*(1+z.r)**k,100*(1+c1)**k]),GM=Math.max(G[4][1],G[4][2]);
+ $('gt').textContent=`O que quer dizer ${P(z.r)} ao mês?`;
+ $('gp').textContent=`Cada R$ 100 que você deve cresce ${R(100*z.r,2)} no primeiro mês. No outro mês, o juro é cobrado sobre o valor já aumentado. Em um ano, dá ${P0(z.ano)}.`;
+ $('gc').innerHTML=G.map(g=>`<div class="col">${[g[1],g[2]].map(v=>`<span>${R(v)}<i style="height:${v/GM*262}px"></i></span>`).join('')}</div>`).join('');$('gx').innerHTML=G.map(g=>`<div>${g[0]}</div>`).join('');
+ $('guarda').placeholder=`${R(media)} (${st.modo==='igual'?'sua parcela':'média das parcelas'})`;
+ $('jb').innerHTML=m?`<div class="bar"><b><i style="font-style:normal">Pagando o empréstimo</i><i style="font-style:normal">${tempo(x.n)}</i></b><span style="width:${x.n/mx*100}%"></span></div><div class="bar ok"><b><i style="font-style:normal">Juntando na caixinha</i><i style="font-style:normal">${mm}</i></b><span style="width:${m/mx*100}%"></span></div>`:'';
+ const cm=Math.pow(1+cdi,1/12)-1;
+ $('d1').textContent=z.falta<=0.005?`Essa dívida acabou. Agora a parcela pode virar reserva: a caixinha rende cerca de ${P(cm)} ao mês antes do imposto.`:z.r>cm?`Sua dívida cresce ${P(z.r)} ao mês. A caixinha rende ${P(cm)}, antes do imposto. Antecipar parcela costuma valer mais do que investir, desde que você mantenha um dinheiro para emergência.`:`Sua dívida custa ${P(z.r)} ao mês e a caixinha rende ${P(cm)}, antes do imposto. A diferença é pequena ou a favor de guardar. Não há pressa para antecipar.`;
+ if(st.f.tipo==='casa'&&z.falta>.005)$('d1').textContent=`Sua dívida custa ${P(z.r)} ao mês, mais a TR. A caixinha rende ${P(cm)}, antes do imposto. As duas ficam perto. Tenha primeiro um dinheiro para emergência. Se for amortizar, reduzir o prazo costuma cortar mais juros do que reduzir a parcela.`;
+ const t=T[st.f.tipo];$('cmp').hidden=!t;
+ if(t){const eu=z.r*100,d=eu-t.m,li=Object.entries(t.b).map(([n,v])=>({n,v}));li.push({n:'Sua taxa',v:eu,c:'eu'},{n:'Taxa do meio',v:t.m,c:'md'});li.sort((a,b)=>a.v-b.v);const M=Math.max(...li.map(a=>a.v));
+  $('ct').textContent=Math.abs(d)<=(st.f.tipo==='casa'?.2:t.m*.05)?`Sua taxa está perto do meio do mercado`:d>0?`Sua taxa está acima do meio do mercado`:`Sua taxa está abaixo do meio do mercado`;
+  const meu=t.b[st.f.banco];$('cf').innerHTML='<strong>Fonte:</strong> Banco Central, '+(st.f.tipo==='casa'?'novembro de 2026, linhas com regras do SFH e correção pela TR, consultada em <a href="https://simuladoresfinanceiros.com.br/credito/taxas-de-juros/financiamento-imobiliario">Simuladores Financeiros</a>.':'média de 7 a 11/12/2026, consultada em <a href="https://simuladoresfinanceiros.com.br/credito/taxas-de-juros/emprestimo-pessoal">Simuladores Financeiros</a>.');
+  $('cb').innerHTML=`<p>Média ao mês em ${t.n}. ${meu?`No seu banco (${st.f.banco}), a média é ${P(meu/100)}.`:'Seu banco não está nesta lista.'}${st.f.tipo==='casa'?' Essas médias não incluem a TR nem os seguros obrigatórios. A sua inclui os seguros, porque eles vêm na parcela.':''}</p>`+li.map(a=>`<div class="bk ${a.c||''}"><div>${a.n}</div><span style="width:${Math.max(1,a.v/M*100)}%"></span><b>${P(a.v/100)}</b></div>`).join('')}
+ resumo=`Raio-x do meu empréstimo\nPeguei ${R(x.pv)} e vou devolver ${R(z.total)}.\nJuros e taxas: ${R(z.juros)} (${P(z.r)} ao mês, ${P0(z.ano)} ao ano).\nJá paguei ${R(z.pago)}, sendo ${R(z.jurosPagos)} de juros e taxas.`+(m&&pode?`\nGuardando ${R(g)} por mês, eu juntava em ${mm}.`:'')}
+const salva=()=>{};
+$('form').addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('input',e=>{const a=e.target;
+ if(ids.includes(a.id)){const an=st.f[a.id];st.f[a.id]=a.value;if(a.id==='tipo'||a.id==='uso')combina(a.id,an);if(a.closest('#form'))st.tocou=true}
+ else if(a.id==='lq'||a.id==='lval')return;
+ else if(a.id==='modo'){st.tocou=true;st.modo=a.value;if(a.value==='lista'&&!st.rows.length){st.rows=[vazia()];desenhaRows()}}
+ else if(a.dataset.k){const r=st.rows[a.closest('.row').dataset.i];r[a.dataset.k]=a.type==='checkbox'?a.checked:a.value;st.tocou=true}
+ calcula();salva()});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.rows.splice(+b.closest('.row').dataset.i,1);desenhaRows();calcula();salva()});
+$('add').onclick=()=>{st.rows.push(vazia());desenhaRows();calcula();salva();$('rows').lastElementChild.scrollIntoView({block:'nearest'});$('rows').lastElementChild.querySelector('input').focus()};
+function combina(id,an){const f=st.f,casa=f[id]==='casa',veic=['carro','moto'];
+ if(casa){f.tipo=f.uso='casa';if(st.modo==='igual')st.modo='sac'}
+ else if(an==='casa'){if(id==='tipo')f.uso='outra';else f.tipo='outro';if(st.modo==='sac')st.modo='igual'}
+ if(id==='tipo'&&f.tipo==='veiculo'&&!veic.includes(f.uso))f.uso='carro';
+ for(const i of['tipo','uso'])$(i).value=f[i];$('modo').value=st.modo}
+$('lote').onclick=()=>{const q=Math.round(num($('lq').value)),v=num($('lval').value);if(!(q>0&&q<=600)||!(v>0)){$(q>0?'lval':'lq').focus();return}
+ st.rows=st.rows.filter(r=>num(r.v)>0);const u=st.rows.filter(r=>r.d).map(r=>r.d).sort().pop(),b=u?mes(u,1):st.f.primeira||(st.f.inicio?mes(st.f.inicio,1):'');
+ for(let i=0;i<q;i++)st.rows.push({d:b?mes(b,i):'',v:v.toFixed(2).replace('.',','),q:'1',p:true});
+ $('lq').value=$('lval').value='';st.tocou=true;desenhaRows();calcula();salva()};
+$('limpa').onclick=()=>{st.rows=[vazia()];st.f.resto=$('resto').value='';desenhaRows();calcula();salva()};
+async function copia(b,t){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='Não deu para copiar'}setTimeout(()=>b.textContent=o,1800)}
+$('copia').onclick=e=>copia(e.currentTarget,resumo);
+const PD={pessoal:{f:'De cada R$ 100 de juros do empréstimo pessoal:',v:[17,26,21,18,18],n:'Aqui o juro médio foi de 67,6% ao ano. Sem garantia nenhuma, o que mais pesa é o calote: quem paga em dia cobre quem não paga.',m:'A consultoria Oliver Wyman e a Febraban dividiram o custo em cinco partes, com dados públicos do Banco Central. Em 2024, dos 67,6% ao ano: custo do dinheiro 11,3, calote 17,5, gastos do banco 14,1, impostos 12,3 e margem 12,4. Aqui, transformamos em partes de R$ 100.',a:'a Febraban é a federação dos bancos, então quem fez a conta tem interesse no assunto. É a média do mercado em 2024, e o seu contrato pode ser diferente.',s:'Febraban e Oliver Wyman, <a href="https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Composi%C3%A7%C3%A3o%20Spread_Site.pdf">Composição do spread bancário, outubro de 2025</a>. Agrupamento em cinco partes: nosso.'},
+consig:{f:'De cada R$ 100 de juros do consignado:',v:[48,13,17,11,11],n:'Aqui o juro médio foi de 19,4% ao ano. A parcela sai direto do salário ou do benefício, então o calote pesa bem menos.',m:'A mesma conta da Febraban e da Oliver Wyman, com dados públicos do Banco Central. Em 2024, dos 19,4% ao ano: custo do dinheiro 9,4, calote 2,6, gastos do banco 3,2, impostos 2,2 e margem 2,2 (a soma difere um pouco por arredondamento).',a:'esse número junta INSS, servidor público e empresa privada. O empréstimo CLT novo começou em 2025, e não encontramos uma divisão só dele. Ele é mais caro do que essa média.',s:'Febraban e Oliver Wyman, <a href="https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Composi%C3%A7%C3%A3o%20Spread_Site.pdf">Composição do spread bancário, outubro de 2025</a>. Agrupamento em cinco partes: nosso.'},
+todos:{f:'De cada R$ 100 de juros de todo o crédito do país:',v:[40,22,14,12,12],n:'Aqui o juro médio foi de 20,9% ao ano. Entram casa própria, empresas e todo o resto, por isso a média é bem menor que a do empréstimo pessoal.',m:'O Banco Central calcula todo ano quanto custa o crédito e divide em cinco partes. O nome técnico é Indicador de Custo do Crédito (ICC). Em 2025: custo do dinheiro 39,75%, calote 22,03%, gastos do banco 13,81%, impostos e fundo garantidor 12,37% e margem 12,04%.',a:'é de 2025. As outras duas opções são de 2024 e vêm de outro estudo, então compare a ordem de grandeza, não os centavos.',s:'Banco Central, <a href="https://www.bcb.gov.br/content/publicacoes/ref/202605/RELESTAB202605-refPub.pdf">Relatório de Estabilidade Financeira, maio de 2026</a>, seção 2.1, página 62. Resumo na <a href="https://www.bcb.gov.br/conteudo/home-ptbr/TextosApresentacoes/REF_maio_2026.pdf">apresentação do relatório, página 21</a>.'}};
+const PX=[['Custo do dinheiro','O banco também pega emprestado. Ele paga juros a quem deixa dinheiro lá, até na sua caixinha.'],['Calote','Quem paga em dia cobre o prejuízo de quem não paga.'],['Gastos do banco','Funcionário, agência, aplicativo, segurança.'],['Impostos','Vão para o governo. Uma parte pequena vai para o fundo que protege quem tem dinheiro no banco.'],['Margem do banco','O que sobra dos juros para o banco. Tarifas que ele cobra são outra conta.']];
+$('podio').innerHTML=['moedas','atraso','equipe','recibo','predio'].map(i=>`<div>${svg(i)}<i></i></div>`).join('');
+function pod(t){const d=PD[t];$('pf').textContent=d.f;$('pn').textContent=d.n;$('pm').textContent=d.m;$('pa').textContent=d.a;$('ps').innerHTML='<strong>Fonte:</strong> '+d.s;
+ $('podio').querySelectorAll('i').forEach((e,k)=>{e.style.height=d.v[k]/Math.max(...d.v)*205+'px';e.textContent='R$ '+d.v[k]});
+ $('pe').innerHTML=PX.map((p,k)=>`<div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+ $('seg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))}
+$('seg').onclick=e=>{const b=e.target.closest('button');if(b)pod(b.dataset.t)};pod('pessoal');
+$('gar').innerHTML=[['chave','Financiamento da casa',.84],['cracha','Consignado INSS',1.82],['carro','Financiamento de veículo',1.85],['maleta','Consignado CLT',3.50],['nota','Empréstimo pessoal',6.60]].map(a=>`<div class="gr">${svg(a[0])}<div><b><span>${a[1]}</span><span>${P(a[2]/100)}</span></b><i style="width:${a[2]/6.6*100}%"></i></div></div>`).join('');
+$('clt').innerHTML=[['CLT com garantia (teto)',.0199,'var(--azul)'],['CLT, taxa do meio',.035],['Empréstimo pessoal, taxa do meio',.066]].map(([n,i,c])=>{const p=5000*i/(1-(1+i)**-24);return[n,i,c,p*24-5000,p]}).map((a,_,L)=>`<div class="bar"><b><i style="font-style:normal">${a[0]}: ${P(a[1])} ao mês, parcela de ${R(a[4])}</i><i style="font-style:normal">${R(a[3])}</i></b><span style="width:${a[3]/L[2][3]*100}%;${a[2]?'background:'+a[2]:''}"></span></div>`).join('');
+$('volta').innerHTML=[['sobe','1. O juro sobe'],['carteira','2. A parcela pesa no bolso'],['atraso','3. Mais gente atrasa'],['porcento','4. O banco cobra mais de todos']].map(a=>`<div>${svg(a[0])}${a[1]}</div>`).join('');
+function jogo(){for(const e of[$('k'),$('s')])e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%');const k=+$('k').value,s=+$('s').value/100,j=(1+s)/(1-k/24)-1;
+ $('kv').textContent=k===0?'nenhuma':k===1?'1 pessoa':`${k} pessoas`;$('sv').textContent=P(s)+' ao ano';$('jv').textContent=(j*100).toLocaleString('pt-BR',{maximumFractionDigits:k?1:2})+'%';
+ $('jx').textContent=k?`Se todo mundo pagasse, seriam ${P(s)}. O calote de ${k===1?'1 pessoa':k+' pessoas'} encareceu para as outras ${24-k}.`:'Todo mundo paga. Você só cobra o que o dinheiro custou para você.';
+ [...$('turma').children].forEach((e,i)=>{const t=[7,17,3,21,11,14,0,23,9,19].indexOf(i);e.style.color=t>=0&&t<k?'var(--red)':''})}
+const pessoa='<svg viewBox="0 0 108 240" class="ic" aria-hidden="true"><use href="#gente-g"/></svg>';$('turma').innerHTML=pessoa.repeat(24);$('hg').innerHTML=pessoa.repeat(8);
+$('k').oninput=$('s').oninput=jogo;jogo();
+const HI=[['Muita gente comprando. As lojas vendem bem.',35,25,8,2],['Os preços começam a subir rápido.',90,25,8,0],['O Banco Central sobe a Selic para frear.',90,88,8,1],['Comprar parcelado fica caro. Muita gente desiste.',90,88,3,2],['Com menos gente comprando, os preços sobem mais devagar.',35,88,3,0]];
+let hi=0,toca=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('pt').innerHTML=HI.map((_,i)=>`<button type="button" class="b" data-i="${i}" aria-label="Passo ${i+1} de 5"></button>`).join('');
+function passo(i){hi=(i+HI.length)%HI.length;const[f,p,s,g,v]=HI[hi];$('hf').textContent=f;$('h0').style.height=p+'%';$('h1').style.height=s+'%';$('t0').textContent=p>50?'rápido':'devagar';$('t1').textContent=s>50?'alta':'baixa';$('t2').textContent=g>4?'muita':'pouca';
+ [...$('hg').children].forEach((e,k)=>e.classList.toggle('foi',[1,4,6,3,7,0,2,5].indexOf(k)>=g));[...$('palco').children].forEach((e,k)=>e.classList.toggle('vez',k===v));[...$('pt').children].forEach((e,k)=>k===hi?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current'))}
+const tocar=x=>{toca=x;$('hp').textContent=x?'Pausar':'Tocar';$('sel').classList.toggle('para',!x)};
+$('hp').onclick=()=>tocar(!toca);$('pt').onclick=e=>{const b=e.target.closest('button');if(b){tocar(false);passo(+b.dataset.i)}};
+setInterval(()=>{if(toca&&!$('v2').hidden&&!document.hidden)passo(hi+1)},3600);tocar(toca);passo(0);
+function aba(){const p=location.hash==='#por-que';$('v1').hidden=p;$('v2').hidden=!p;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')===(p?'#por-que':'#calculadora')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',()=>{aba();scrollTo(0,0)});aba();
+poe();
+}
+</script>
+</body>
+</html>
