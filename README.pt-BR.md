@@ -28,7 +28,7 @@ Não tem cadastro. Seus números ficam só no seu navegador. A página carrega a
 ## Limites
 
 - **O total da casa sai por baixo.** Faltam a TR e o aumento do seguro.
-- **Taxas e preços são de novembro e dezembro de 2026.** Eles mudam.
+- **Só as taxas dos bancos e o CDI se atualizam sozinhos**, toda semana, com dados abertos do Banco Central. Preços e a Selic são do fim de 2026.
 - **Taxa acima da média não prova abuso.** Ela pode refletir score, garantia, tarifas ou seguro.
 - **Não é conselho financeiro nem jurídico.** Peça ao banco o valor exato para quitar.
 

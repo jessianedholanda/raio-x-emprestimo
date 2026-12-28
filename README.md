@@ -56,7 +56,7 @@ The Itaú case taught us the most. The first version said 6.11%. The formula was
 ## Limits
 
 - **Housing totals run low.** They leave out the TR index and rising insurance. For one Caixa simulation, the page shows R$ 945,000 against a published R$ 1,031,331.
-- **Rates and prices are snapshots from November and December 2026.** Bank averages were read through Simuladores Financeiros, not directly from the Central Bank.
+- **Only lending rates and the CDI update by themselves.** Prices, the Selic and the explanations are snapshots from late 2026. The Central Bank publishes lending rates with a delay of about two weeks.
 - **A higher rate is not proof of abuse.** It can reflect credit score, collateral, fees or insurance.
 - **Not financial or legal advice.** Ask the bank for the exact payoff amount.
 - Checked in headless Chromium at desktop and phone sizes. Not checked on a physical phone, in Safari or Firefox, or with a screen reader.
@@ -70,6 +70,15 @@ node --test
 ```
 
 The tests cover nine of the rates above and check that interest paid never exceeds the total paid. The SAC and prepayment cases were run through the page. Another 16 tests build loans with a known rate and a grace period of up to 17 extra months, with interest either paid monthly or added to the debt, and check that the page recovers the rate.
+
+## Where the rates come from
+
+Every Monday, GitHub runs [`scripts/update_rates.py`](scripts/update_rates.py). It reads the [Central Bank's open data](https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-operacoes-de-credito) and saves [`data/rates.json`](data/rates.json). The site shows the dates of the data. If a loan type is missing, too few banks appear or the middle rate halves or doubles, the script stops and the last good rates stay in place.
+
+```sh
+python3 -m unittest discover -s tests
+python3 scripts/update_rates.py
+```
 
 ## Contribute
 

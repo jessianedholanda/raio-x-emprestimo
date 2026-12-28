@@ -1,0 +1,23 @@
+name: Update lending rates
+on:
+  schedule:
+    - cron: "17 11 * * 1"  # Mondays, 08:17 in Sao Paulo
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests
+      - run: python3 scripts/update_rates.py
+      - name: Save the new file
+        run: |
+          git add data/rates.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update lending rates from the Central Bank"
+          git push

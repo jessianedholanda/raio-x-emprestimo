@@ -1,0 +1,142 @@
+{
+ "updated": "2026-12-28",
+ "cdi": 13.65,
+ "loans": {
+  "pessoal": {
+   "middle": 6.75,
+   "banks": {
+    "Caixa": 3.9,
+    "Banco do Brasil": 3.68,
+    "Itaú": 4.27,
+    "Bradesco": 5.23,
+    "Santander": 3.64,
+    "Nubank": 6.6,
+    "Inter": 1.73,
+    "C6": 2.71,
+    "Pan": 8.64,
+    "BMG": 15.08,
+    "Agibank": 8.65,
+    "PicPay": 9.89,
+    "Mercado Pago": 8.95,
+    "Safra": 1.61,
+    "BV": 2.8,
+    "Crefisa": 12.47,
+    "Banrisul": 3.54
+   },
+   "period": [
+    "2026-12-07",
+    "2026-12-11"
+   ]
+  },
+  "veiculo": {
+   "middle": 1.85,
+   "banks": {
+    "Caixa": 1.14,
+    "Banco do Brasil": 1.13,
+    "Itaú": 1.97,
+    "Bradesco": 1.75,
+    "Santander": 1.95,
+    "Inter": 1.73,
+    "C6": 1.98,
+    "Pan": 2.76,
+    "Mercado Pago": 2.33,
+    "Safra": 1.69,
+    "BV": 2.2,
+    "Banrisul": 1.95
+   },
+   "period": [
+    "2026-12-07",
+    "2026-12-11"
+   ]
+  },
+  "inss": {
+   "middle": 1.82,
+   "banks": {
+    "Caixa": 1.84,
+    "Banco do Brasil": 1.82,
+    "Itaú": 1.79,
+    "Bradesco": 1.84,
+    "Santander": 1.85,
+    "Nubank": 1.57,
+    "Inter": 1.71,
+    "C6": 1.87,
+    "Pan": 1.76,
+    "BMG": 1.82,
+    "Agibank": 1.71,
+    "PicPay": 1.76,
+    "Safra": 1.68,
+    "Banrisul": 1.77,
+    "Sicredi": 1.77
+   },
+   "period": [
+    "2026-12-07",
+    "2026-12-11"
+   ]
+  },
+  "publico": {
+   "middle": 1.84,
+   "banks": {
+    "Caixa": 1.77,
+    "Banco do Brasil": 1.78,
+    "Itaú": 1.78,
+    "Bradesco": 1.74,
+    "Santander": 1.84,
+    "Nubank": 1.55,
+    "Inter": 1.72,
+    "C6": 1.82,
+    "Pan": 1.92,
+    "BMG": 2.24,
+    "Agibank": 1.68,
+    "PicPay": 1.72,
+    "Safra": 1.7,
+    "Banrisul": 1.84,
+    "Sicredi": 1.42
+   },
+   "period": [
+    "2026-12-07",
+    "2026-12-11"
+   ]
+  },
+  "privado": {
+   "middle": 3.5,
+   "banks": {
+    "Caixa": 3.13,
+    "Banco do Brasil": 2.87,
+    "Itaú": 3.56,
+    "Bradesco": 3.64,
+    "Santander": 2.65,
+    "Nubank": 3.78,
+    "Inter": 3.42,
+    "C6": 4.19,
+    "Pan": 4.43,
+    "BMG": 3.77,
+    "Agibank": 4.13,
+    "PicPay": 3.98,
+    "Mercado Pago": 3.09,
+    "Safra": 3.09,
+    "BV": 3.84,
+    "Banrisul": 2.83
+   },
+   "period": [
+    "2026-12-07",
+    "2026-12-11"
+   ]
+  },
+  "casa": {
+   "middle": 0.84,
+   "banks": {
+    "Caixa": 0.64,
+    "Banco do Brasil": 0.86,
+    "Itaú": 0.94,
+    "Bradesco": 0.93,
+    "Santander": 0.94,
+    "Inter": 0.76,
+    "Banrisul": 0.83,
+    "Sicredi": 0.84
+   },
+   "period": [
+    "2026-11"
+   ]
+  }
+ }
+}
