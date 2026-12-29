@@ -76,3 +76,26 @@ for (const type of ['sac', 'igual']) for (const interestOnly of [true, false]) f
     }
   });
 }
+
+// Payoff. R$5,000 received, with the IOF tax added to the debt.
+// Values from @Eduardo-Ferraz's review: https://github.com/Tokens4Humanity/taxdaq/pull/16
+const { quitar, taxaValida, lerTaxa } = new Function(html.split('/*CALC*/')[1].split('/*FIM*/')[0] + ';return { quitar, taxaValida, lerTaxa };')();
+for (const [rate, count, installment, paid, low, rule] of [
+  [0.0675, 24, 439.63, 6, 4392, 4503],
+  [0.035, 48, 223.73, 12, 4419, 4540],
+  [0.0182, 96, 114.35, 24, 4444, 4568],
+]) {
+  test(`Payoff at the contract rate: ${count} installments`, () => {
+    const flows = equal(count, installment), due = flows.slice(paid);
+    const r = raiox(5000, flows.slice(0, paid), due);
+    assert.ok(Math.abs(r.saldo - low) <= 1);
+    assert.ok(Math.abs(quitar(due, r.t0, rate) - rule) <= 1);
+    assert.ok(taxaValida(rate, r.r));
+  });
+}
+test('A contract rate above the full cost is refused, and both decimal marks are read', () => {
+  assert.ok(taxaValida(0.0182, 0.0181)); // rounding
+  for (const r of [0.0216, 0.24, NaN, -0.01]) assert.equal(taxaValida(r, 0.0192), false);
+  for (const typed of ['1,825', '1.825', '1,825%']) assert.ok(Math.abs(lerTaxa(typed) - 0.01825) < 1e-12);
+  assert.ok(Number.isNaN(lerTaxa('abc')));
+});

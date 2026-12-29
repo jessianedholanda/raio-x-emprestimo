@@ -23,7 +23,7 @@ Sources: [Cambridge](https://www.cambridge.org/core/product/BC4F9CA2396C891DD820
 ## What it does
 
 - **Finds the rate.** Works for fixed installments, installments that fall every month (SAC), and irregular histories with late or early payments.
-- **Splits what you already paid.** Shows interest, principal and an estimated payoff amount.
+- **Splits what you already paid.** Shows interest, principal and an estimated payoff amount. Type the contract's monthly rate for a closer payoff.
 - **Compares.** Places your rate next to bank averages for personal, vehicle, payroll and housing loans.
 - **Explains.** A second page uses drawings and charts to show why interest is so high in Brazil.
 
@@ -58,6 +58,7 @@ The Itaú case taught us the most. The first version said 6.11%. The formula was
 - **Housing totals run low.** They leave out the TR index and rising insurance. For one Caixa simulation, the page shows R$ 945,000 against a published R$ 1,031,331.
 - **Only lending rates and the CDI update by themselves.** Prices, the Selic and the explanations are snapshots from late 2026. The Central Bank publishes lending rates with a delay of about two weeks.
 - **A higher rate is not proof of abuse.** It can reflect credit score, collateral, fees or insurance.
+- **Without the contract rate, the payoff can run low.** Banks must discount the remaining installments at the contract rate ([Resolution CMN 5,004/2022, article 7](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=5004)). The page only knows the full cost, which includes tax and fees. In [three examples](https://github.com/Tokens4Humanity/taxdaq/pull/16) checked by @Eduardo-Ferraz, the gap was 2% to 3%, or 6% to 7% with insurance added to the loan.
 - **Not financial or legal advice.** Ask the bank for the exact payoff amount.
 - Checked in headless Chromium at desktop and phone sizes. Not checked on a physical phone, in Safari or Firefox, or with a screen reader.
 
