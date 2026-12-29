@@ -193,6 +193,20 @@ select{-webkit-appearance:none;appearance:none;background-image:url("data:image/
 </div></div></header>
 
 <style>
+#dias .sal{display:flex;flex-direction:column;gap:8px;max-width:360px;margin:18px 0 0}#dias .sal input{height:56px;padding:0 16px}
+#dn{font:700 clamp(68px,17vw,150px)/1 Montserrat,"Century Gothic",sans-serif;color:var(--am);letter-spacing:-.04em;margin:22px 0 4px}
+#df{font-size:clamp(21px,3.4vw,30px);font-weight:600;line-height:1.25;color:var(--ink)}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 6px;max-width:520px;text-align:center}
+.dl>div{display:flex;flex-direction:column;justify-content:flex-end}.dl .tot{font-size:clamp(28px,7vw,40px);line-height:1.2;margin-bottom:8px}.dl .bar{display:flex;flex-direction:column;justify-content:flex-end;border-bottom:2px solid #ffffff66;margin-bottom:8px}
+.dl .seg{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;background:var(--neutro);color:#fff;line-height:1.2;padding:6px}.dl .seg b{font-size:clamp(23px,6vw,32px)}.dl .seg.jr{background:var(--red);border-bottom:3px solid var(--bg)}.dl .seg:first-child{border-radius:10px 10px 0 0}.dl .seg em{font-style:normal;font-weight:600;font-size:15px}.dl>div>span{font-weight:600}.dl small{color:var(--soft);font-size:15px}@media(max-width:380px){.dl{gap:8px}.dl .seg b,.dl .tot{font-size:21px}.dl .seg em{font-size:13px}}
+</style>
+<section class="band" id="dias"><div class="in"><h2 id="dt">Quantos dias você trabalha para pagar esse celular?</h2>
+<label class="sal">Quanto cai na sua conta por mês<input id="sal" inputmode="decimal" autocomplete="off"></label>
+<p class="fonte" style="margin:8px 0 0;border:0;padding:0">Começa no salário mínimo de 2027 já sem o INSS (R$ 1.612,28). Coloque o seu.</p>
+<div id="dr"><div class="dl" id="dk"></div><div id="dn"></div><p id="df"></p></div>
+<p class="fonte" id="de" hidden>Preencha o seu salário para ver os dias.</p>
+<p class="fonte">Dias corridos: 12 salários divididos por 365, sem o 13º. Os juros incluem tarifas e seguros que vêm na parcela. Valores sem inflação nem reajuste de salário. Mínimo de 2027: <a href="https://portaldalegislacao.presidencia.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13219.htm">Decreto 13.219</a>.</p></div></section>
+<style>
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:24px}
 .ic{fill:currentColor;flex:none}.cd div{display:grid;justify-items:center;text-align:center;align-content:start}
 .cd svg{height:84px;width:84px}.cd small{font-size:15px}.cd span{font-weight:600;font-size:19px;line-height:1.2}.cd b{font:700 58px/1 Montserrat,"Century Gothic",sans-serif;margin-top:10px}
@@ -423,8 +437,8 @@ privado:{n:'consignado CLT',m:3.5,p:["2026-12-07", "2026-12-11"],b:{"Caixa":3.13
 casa:{n:'financiamento da casa',m:0.84,p:["2026-11"],b:{"Caixa":0.64,"Banco do Brasil":0.86,"Itaú":0.94,"Bradesco":0.93,"Santander":0.94,"Inter":0.76,"Banrisul":0.83,"Sicredi":0.84}}};
 const dBR=x=>x.split('-').reverse().join('/'),per=k=>T[k].p.map(dBR).join(' a '),DA='<a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-operacoes-de-credito">dados abertos</a>';
 $('banco').innerHTML=[...B,'Outro banco'].map(b=>`<option>${b}</option>`).join('');
-const ids=['uso','valor','prazo','tipo','banco','parcela','pagas','car','juc','inicio','primeira','resto','guarda','cdi'];
-let st={f:{uso:'celular',valor:'2.000',prazo:'30',tipo:'pessoal',banco:'Nubank',parcela:'155',pagas:'12',car:'1',juc:'soma',inicio:'',primeira:'',resto:'',guarda:'',cdi:'13,65'},modo:'igual',rows:[],tocou:false},resumo='';
+const ids=['uso','valor','prazo','tipo','banco','parcela','pagas','car','juc','inicio','primeira','resto','guarda','cdi','sal'];
+let st={f:{uso:'celular',valor:'2.000',prazo:'30',tipo:'pessoal',banco:'Nubank',parcela:'155',pagas:'12',car:'1',juc:'soma',inicio:'',primeira:'',resto:'',guarda:'',cdi:'13,65',sal:'1.612,28'},modo:'igual',rows:[],tocou:false},resumo='';
 const svg=(id,c,cl)=>`<svg viewBox="0 0 256 256" class="ic ${cl||''}" ${c?`style="color:${c}"`:''} aria-hidden="true"><use href="#${id}-g"/></svg>`;
 const vazia=()=>({d:'',v:'',q:'1',p:true});
 function desenhaRows(){$('rows').innerHTML=st.rows.map((_,i)=>`<div class="row" data-i="${i}"><input type="date" data-k="d" aria-label="Data, linha ${i+1}"><input data-k="v" inputmode="decimal" aria-label="Valor, linha ${i+1}"><input data-k="q" inputmode="numeric" aria-label="Quitou quantas parcelas, linha ${i+1}"><button type="button" class="lite" aria-label="Remover linha ${i+1}">×</button></div>`).join('');
@@ -479,6 +493,7 @@ function calcula(){
  const ab=Math.max(0,z.pago-z.jurosPagos),W=v=>Math.max(1,v/z.pago*100),quit=z.falta<=0.005;
  const car=!(z.pago>0)&&x.fut.length>0&&x.fut[0].t>1.5;$('pago').innerHTML=(z.pago>0?`<h3>${quit?'Você já pagou tudo':`Você já pagou ${x.k} de ${x.n} parcelas`}. Foram ${R(z.pago)}:</h3><div class="pg j"><b><span>Virou juros e taxas</span><span>${R(z.jurosPagos)}</span></b><i style="width:${W(z.jurosPagos)}%"></i></div><div class="pg"><b><span>Diminuiu sua dívida</span><span>${R(ab)}</span></b><i style="width:${W(ab)}%"></i></div>`:'<h3>Você ainda não pagou nenhuma parcela.</h3>')+(quit?'':`<div class="quita"><span>${car?"Quando a 1ª parcela vencer, você vai dever cerca de":"Para quitar agora, cerca de"}</span><b>${R(car?x.pv*Math.pow(1+z.r,x.fut[0].t):z.saldo)}</b></div>${car?"<p>Na carência você não paga, mas o juro continua correndo.</p>":""}${z.pago>0&&z.saldo>x.pv+1?'<p>Você ainda deve mais do que pegou: o que pagou até agora não cobriu os juros.</p>':''}<p>Se for até o fim, ainda saem ${R(z.falta)} do seu bolso.</p>${x.jc?`<p>Na carência, só de juros, a conta dá cerca de ${R(x.jc,2)} por mês. Se o seu boleto for bem diferente, confira os números.</p>`:''}${st.f.tipo==='casa'?'<p>O total real costuma ser maior: a TR corrige a dívida e o seguro muda com a idade.</p>':''}`);
  torres();
+ dias(x,z);
  const J=z.juros,an=J/849.43>=24,E=[['carro',69990,'carro popular zero km','carros populares zero km'],['moto',22531,'moto CG 160 zero km','motos CG 160 zero km'],['geladeira',2700,'geladeira duplex','geladeiras duplex'],['tv',2100,'TV de 50 polegadas','TVs de 50 polegadas'],['comida',an?849.43*12:849.43,an?'ano de comida para 1 pessoa':'mês de comida para 1 pessoa',an?'anos de comida para 1 pessoa':'meses de comida para 1 pessoa'],['bomba',322.5,'tanque cheio de gasolina','tanques cheios de gasolina'],['botijao',115.62,'botijão de gás','botijões de gás']].map(e=>[...e,Math.floor(J/e[1]+1e-9)]).filter(e=>e[4]>=1&&(e[4]<=60||e[0]==='comida'||e[0]==='carro')).slice(0,4);
  $('et').textContent=`Com os ${R(J)} de juros, dava para comprar ${E.length>1?'uma destas opções':'isto'}:`;
  $('ec').innerHTML=E.map(e=>`<div>${svg(e[0])}<b>${e[4].toLocaleString('pt-BR')}</b><span>${e[4]===1?e[2]:e[3]}</span><small>cerca de ${R(e[1])} ${e[0]==='comida'?(an?'por ano':'por mês'):e[4]>1?'cada':''}</small></div>`).join('');$('ec').closest('section').hidden=!E.length;
@@ -502,6 +517,14 @@ function calcula(){
   $('cb').innerHTML=`<p>Média ao mês em ${t.n}. ${meu?`No seu banco (${st.f.banco}), a média é ${P(meu/100)}.`:'Seu banco não está nesta lista.'}${st.f.tipo==='casa'?' Essas médias não incluem a TR nem os seguros obrigatórios. A sua inclui os seguros, porque eles vêm na parcela.':''}</p>`+li.map(a=>`<div class="bk ${a.c||''}"><div>${a.n}</div><span style="width:${Math.max(1,a.v/M*100)}%"></span><b>${P(a.v/100)}</b></div>`).join('')}
  resumo=`Raio-x do meu empréstimo\nPeguei ${R(x.pv)} e vou devolver ${R(z.total)}.\nJuros e taxas: ${R(z.juros)} (${P(z.r)} ao mês, ${P0(z.ano)} ao ano).\nJá paguei ${R(z.pago)}, sendo ${R(z.jurosPagos)} de juros e taxas.`+(m&&pode?`\nGuardando ${R(g)} por mês, eu juntava em ${mm}.`:'')}
 const salva=()=>{};
+function dias(x,z){const sal=num(st.f.sal),ok=sal>0;$('dr').hidden=!ok;$('de').hidden=ok;$('dt').textContent=`Quantos dias você trabalha para pagar ${{celular:'esse celular',tv:'essa compra',mala:'essa viagem',moto:'essa moto',carro:'esse carro',casa:'essa casa'}[st.f.uso]||'esse empréstimo'}?`;if(!ok)return;
+ const pd=sal*12/365,a=Math.round(x.pv/pd),t=Math.round(z.total/pd),e=Math.max(0,t-a),D=v=>v.toLocaleString('pt-BR')+(v===1?' dia':' dias');
+ const coisa=['celular','tv','moto','carro','casa'].includes(st.f.uso)?'para pagar o produto':'para pagar o que pegou',h=v=>Math.max(104,v/Math.max(a,t)*290),
+ seg=(v,txt,cl,sinal)=>`<div class="seg ${cl||''}" style="min-height:${h(v)}px"><b>${sinal||''}${D(v)}</b><em>trabalhando<br>${txt}</em></div>`,
+ col=(topo,p,nome,valor)=>`<div>${topo}<div class="bar">${p}</div><span>${nome}</span><small>${R(valor)}</small></div>`;
+ $('dk').innerHTML=col('',seg(a,coisa),['saude','conta','outra'].includes(st.f.uso)?'Sem juros':'À vista',x.pv)+col(`<b class="tot">${D(t)}<small style="display:block">trabalhando no total</small></b>`,(e?seg(e,'só para pagar juros','jr','+ '):'')+seg(a,coisa),`Em ${x.n} parcelas`,z.total);
+ $('dn').textContent='+ '+D(e);
+ $('df').textContent=(e?'a mais de trabalho, só por causa dos juros.':z.juros>=.5?'a mais. Aqui os juros não chegam a um dia de trabalho.':'a mais. Não há juros nesta conta.')+(e>=365?` São cerca de ${(e/365).toLocaleString('pt-BR',{maximumFractionDigits:1})} anos.`:'')}
 $('form').addEventListener('submit',e=>e.preventDefault());
 document.addEventListener('input',e=>{const a=e.target;
  if(ids.includes(a.id)){const an=st.f[a.id];st.f[a.id]=a.value;if(a.id==='tipo'||a.id==='uso')combina(a.id,an);if(a.closest('#form'))st.tocou=true}
